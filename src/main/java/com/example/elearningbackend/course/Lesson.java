@@ -1,5 +1,7 @@
 package com.example.elearningbackend.course;
 
+import java.math.BigInteger;
+
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -51,6 +53,6 @@ public class Lesson {
     private String fileContentType;
 
     @Column(name = "file_size_bytes")
-    private String fileSizeBytes;
+    private long fileSizeBytes;
     
 }

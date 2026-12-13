@@ -1,5 +1,6 @@
 package com.example.elearningbackend.course;
 
+import com.example.elearningbackend.storage.StorageCleanup;
 import com.example.elearningbackend.course.CourseDtos.*;
 import com.example.elearningbackend.instructor.InstructorProfile;
 import com.example.elearningbackend.instructor.InstructorProfileRepository;
@@ -35,7 +36,7 @@ public class CourseService {
     private final LessonRepository lessons;
     private final CategoryRepository categories;
     private final InstructorProfileRepository profiles;
-
+    private final StorageCleanup cleanup;
     // ---------- courses ----------
 
     @Transactional(readOnly = true)
@@ -73,10 +74,15 @@ public class CourseService {
         return CourseDetail.from(courses.saveAndFlush(course));
     }
 
-    @Transactional
+@Transactional
     public void delete(Long userId, Long courseId) {
         Course course = ownedCourse(userId, courseId);
         requireEditable(course);
+
+        if (course.getThumbnailKey() != null) {
+            cleanup.deleteAfterCommit(course.getThumbnailKey());
+        }
+        course.getSections().forEach(s -> s.getLessons().forEach(this::scheduleFileCleanup));
         courses.delete(course);
     }
 
@@ -113,6 +119,7 @@ public class CourseService {
         Course course = section.getCourse();
         requireEditable(course);
 
+        section.getLessons().forEach(this::scheduleFileCleanup);
         course.getSections().removeIf(s -> s.getId().equals(sectionId));
         renumber(course.getSections(), Section::getPosition, Section::setPosition);
         return CourseDetail.from(courses.saveAndFlush(course));
@@ -171,6 +178,7 @@ public class CourseService {
         Course course = section.getCourse();
         requireEditable(course);
 
+        scheduleFileCleanup(lesson);
         section.getLessons().removeIf(l -> l.getId().equals(lessonId));
         renumber(section.getLessons(), Lesson::getPosition, Lesson::setPosition);
         return CourseDetail.from(courses.saveAndFlush(course));
@@ -201,7 +209,7 @@ public class CourseService {
         return profile;
     }
 
-    private Course ownedCourse(Long userId, Long courseId) {
+    Course ownedCourse(Long userId, Long courseId) {
         requireInstructor(userId);
         return courses.findByIdAndInstructorUserId(courseId, userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Course not found"));
@@ -217,7 +225,7 @@ public class CourseService {
         return section;
     }
 
-    private Lesson ownedLesson(Long userId, Long lessonId) {
+    Lesson ownedLesson(Long userId, Long lessonId) {
         requireInstructor(userId);
         Lesson lesson = lessons.findById(lessonId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Lesson not found"));
@@ -227,7 +235,7 @@ public class CourseService {
         return lesson;
     }
 
-    private void requireEditable(Course course) {
+    void requireEditable(Course course) {
         if (!EDITABLE.contains(course.getStatus())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                     "This course cannot be changed while it is " + course.getStatus());
@@ -308,5 +316,10 @@ public class CourseService {
 
     private ResponseStatusException bad(String message) {
         return new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
+    }
+    private void scheduleFileCleanup(Lesson lesson) {
+        if (lesson.getFileKey() != null) {
+            cleanup.deleteAfterCommit(lesson.getFileKey());
+        }
     }
 }

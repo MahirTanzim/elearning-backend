@@ -10,6 +10,10 @@ public final class CourseDtos {
 
     private CourseDtos() {
     }
+        public static String thumbnailUrl(Course c) {
+        String key = c.getThumbnailKey();
+        return key == null ? null : "/api/public/thumbnails/" + key.substring(key.lastIndexOf('/') + 1);
+    }
 
     // ---------- requests ----------
 
@@ -54,23 +58,30 @@ public final class CourseDtos {
         }
     }
 
-    public record CourseSummary(
-            Long id, String title, String status, BigDecimal price, String currency,
-            String categoryName, LocalDateTime updatedAt) {
+        public record CourseSummary(
+        Long id, String title, String status, BigDecimal price, String currency,
+        String categoryName, String thumbnailUrl, LocalDateTime updatedAt
+    ) {
         public static CourseSummary from(Course c) {
             return new CourseSummary(c.getId(), c.getTitle(), c.getStatus(), c.getPrice(),
-                    c.getCurrency(), c.getCategory().getName(), c.getUpdatedAt());
+                c.getCurrency(), c.getCategory().getName(), thumbnailUrl(c), c.getUpdatedAt());
         }
     }
 
     public record LessonResponse(
-            Long id, String title, String type, int position, boolean freePreview,
-            String description, String textContent, Integer durationSeconds) {
+        Long id, String title, String type, int position, boolean freePreview,
+        String description, String textContent, Integer durationSeconds,
+        boolean hasFile, String fileName, String fileContentType, Long fileSizeBytes
+    ) {
         public static LessonResponse from(Lesson l) {
             return new LessonResponse(l.getId(), l.getTitle(), l.getType(), l.getPosition(),
-                    l.isFreePreview(), l.getDescription(), l.getTextContent(), l.getDurationSeconds());
+                l.isFreePreview(), l.getDescription(), l.getTextContent(), l.getDurationSeconds(),
+                l.getFileKey() != null, l.getFileName(), l.getFileContentType(), l.getFileSizeBytes());
         }
     }
+
+    
+    
 
     public record SectionResponse(Long id, String title, int position, List<LessonResponse> lessons) {
         public static SectionResponse from(Section s) {
@@ -81,28 +92,28 @@ public final class CourseDtos {
                             .toList());
         }
     }
-
     public record CourseDetail(
-            Long id, String title, String slug, String subtitle, String description,
-            Long categoryId, String categoryName, String level, String language,
-            BigDecimal price, String currency, String whatYouLearn, String requirements,
-            String status, String rejectionReason, List<SectionResponse> sections) {
+        Long id, String title, String slug, String subtitle, String description,
+        Long categoryId, String categoryName, String level, String language,
+        BigDecimal price, String currency, String whatYouLearn, String requirements,
+        String status, String rejectionReason, String thumbnailUrl, List<SectionResponse> sections
+    ) {
         public static CourseDetail from(Course c) {
             return new CourseDetail(
-                    c.getId(), c.getTitle(), c.getSlug(), c.getSubtitle(), c.getDescription(),
-                    c.getCategory().getId(), c.getCategory().getName(), c.getLevel(), c.getLanguage(),
-                    c.getPrice(), c.getCurrency(), c.getWhatYouLearn(), c.getRequirements(),
-                    c.getStatus(), c.getRejectionReason(),
-                    c.getSections().stream()
-                            .sorted(Comparator.comparingInt(Section::getPosition))
-                            .map(SectionResponse::from)
-                            .toList());
+                c.getId(), c.getTitle(), c.getSlug(), c.getSubtitle(), c.getDescription(),
+                c.getCategory().getId(), c.getCategory().getName(), c.getLevel(), c.getLanguage(),
+                c.getPrice(), c.getCurrency(), c.getWhatYouLearn(), c.getRequirements(),
+                c.getStatus(), c.getRejectionReason(), thumbnailUrl(c),
+                c.getSections().stream()
+                    .sorted(Comparator.comparingInt(Section::getPosition))
+                    .map(SectionResponse::from)
+                    .toList()
+            );
         }
     }
 
+    
+
     /** Public URL for the course thumbnail, or null. */
-    public static String thumbnailUrl(Course c) {
-        String key = c.getThumbnailKey();
-        return key == null ? null : "/api/public/thumbnails/" + key.substring(key.lastIndexOf('/') + 1);
-    }
+
 }
