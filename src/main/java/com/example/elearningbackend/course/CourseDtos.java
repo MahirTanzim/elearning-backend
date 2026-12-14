@@ -10,7 +10,8 @@ public final class CourseDtos {
 
     private CourseDtos() {
     }
-        public static String thumbnailUrl(Course c) {
+            /** Public URL for the course thumbnail, or null. */
+    public static String thumbnailUrlOf(Course c) {
         String key = c.getThumbnailKey();
         return key == null ? null : "/api/public/thumbnails/" + key.substring(key.lastIndexOf('/') + 1);
     }
@@ -64,7 +65,7 @@ public final class CourseDtos {
     ) {
         public static CourseSummary from(Course c) {
             return new CourseSummary(c.getId(), c.getTitle(), c.getStatus(), c.getPrice(),
-                c.getCurrency(), c.getCategory().getName(), thumbnailUrl(c), c.getUpdatedAt());
+                c.getCurrency(), c.getCategory().getName(), thumbnailUrlOf(c), c.getUpdatedAt());
         }
     }
 
@@ -103,7 +104,7 @@ public final class CourseDtos {
                 c.getId(), c.getTitle(), c.getSlug(), c.getSubtitle(), c.getDescription(),
                 c.getCategory().getId(), c.getCategory().getName(), c.getLevel(), c.getLanguage(),
                 c.getPrice(), c.getCurrency(), c.getWhatYouLearn(), c.getRequirements(),
-                c.getStatus(), c.getRejectionReason(), thumbnailUrl(c),
+                c.getStatus(), c.getRejectionReason(), thumbnailUrlOf(c),
                 c.getSections().stream()
                     .sorted(Comparator.comparingInt(Section::getPosition))
                     .map(SectionResponse::from)

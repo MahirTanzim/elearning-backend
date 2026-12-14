@@ -53,6 +53,6 @@ public class Lesson {
     private String fileContentType;
 
     @Column(name = "file_size_bytes")
-    private long fileSizeBytes;
-    
+    private Long fileSizeBytes;
+
 }
