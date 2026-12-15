@@ -15,4 +15,7 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
     boolean existsBySlug(String slug);
 
     long countByInstructorId(Long instructorId);
+
+    @EntityGraph(attributePaths = { "category", "instructor", "instructor.user" })
+    List<Course> findByStatusOrderBySubmittedAtAsc(String status);
 }

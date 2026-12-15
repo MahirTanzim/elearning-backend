@@ -41,7 +41,7 @@ public class LessonMediaService {
 
         return new MediaFile(storage.load(lesson.getFileKey()), lesson.getFileName(), lesson.getFileContentType());
     }
-
+    
     private boolean canView(Long userId, boolean isAdmin, Lesson lesson) {
         Course course = lesson.getSection().getCourse();
         if (isAdmin) return true;

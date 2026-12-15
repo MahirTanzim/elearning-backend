@@ -26,7 +26,7 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class CourseService {
 
-    private static final Set<String> EDITABLE = Set.of(Course.DRAFT, Course.REJECTED);
+    private static final Set<String> EDITABLE = Set.of(Course.DRAFT, Course.REJECTED, Course.UNPUBLISHED);
     private static final int MAX_COURSES = 50;
     private static final int MAX_SECTIONS = 30;
     private static final int MAX_LESSONS = 50;
