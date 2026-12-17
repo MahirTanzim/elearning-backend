@@ -58,7 +58,6 @@ public final class CourseDtos {
             return new CategoryResponse(c.getId(), c.getName(), c.getSlug());
         }
     }
-
         public record CourseSummary(
         Long id, String title, String status, BigDecimal price, String currency,
         String categoryName, String thumbnailUrl, LocalDateTime updatedAt
@@ -68,7 +67,6 @@ public final class CourseDtos {
                 c.getCurrency(), c.getCategory().getName(), thumbnailUrlOf(c), c.getUpdatedAt());
         }
     }
-
     public record LessonResponse(
         Long id, String title, String type, int position, boolean freePreview,
         String description, String textContent, Integer durationSeconds,
@@ -80,10 +78,6 @@ public final class CourseDtos {
                 l.getFileKey() != null, l.getFileName(), l.getFileContentType(), l.getFileSizeBytes());
         }
     }
-
-    
-    
-
     public record SectionResponse(Long id, String title, int position, List<LessonResponse> lessons) {
         public static SectionResponse from(Section s) {
             return new SectionResponse(s.getId(), s.getTitle(), s.getPosition(),
@@ -112,9 +106,6 @@ public final class CourseDtos {
             );
         }
     }
-
-    
-
     /** Public URL for the course thumbnail, or null. */
 
 }

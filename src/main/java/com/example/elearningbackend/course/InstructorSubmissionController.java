@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/instructor/courses/{courseId}")
 @RequiredArgsConstructor
 public class InstructorSubmissionController {
+
     private final CourseSubmissionService service;
 
     @GetMapping("/readiness")

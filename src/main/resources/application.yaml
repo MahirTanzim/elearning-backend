@@ -34,6 +34,8 @@ server:
   port: 9090
 
 app:
+  seed:
+    demo: ${SEED_DEMO:false}
   frontend-url: http://localhost:5173
   storage:
     local-root: ${STORAGE_ROOT:./storage}
