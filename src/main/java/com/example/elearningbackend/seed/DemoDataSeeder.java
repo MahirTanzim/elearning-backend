@@ -45,9 +45,12 @@ import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
 /**
- * Creates demo users, instructors and courses. Runs only when app.seed.demo=true
- * (environment variable SEED_DEMO=true) and only if the demo admin does not exist yet.
- * NEVER enable this in production: every demo account has a publicly known password.
+ * Creates demo users, instructors and courses. Runs only when
+ * app.seed.demo=true
+ * (environment variable SEED_DEMO=true) and only if the demo admin does not
+ * exist yet.
+ * NEVER enable this in production: every demo account has a publicly known
+ * password.
  */
 @Component
 @ConditionalOnProperty(name = "app.seed.demo", havingValue = "true")
@@ -59,12 +62,12 @@ public class DemoDataSeeder implements CommandLineRunner {
     private static final String ADMIN_EMAIL = "admin@demo.test";
 
     private static final Color[][] PALETTE = {
-        {new Color(0x2563EB), new Color(0x1E3A8A)},
-        {new Color(0x059669), new Color(0x064E3B)},
-        {new Color(0xDB2777), new Color(0x831843)},
-        {new Color(0xD97706), new Color(0x78350F)},
-        {new Color(0x7C3AED), new Color(0x4C1D95)},
-        {new Color(0x0891B2), new Color(0x164E63)},
+            { new Color(0x2563EB), new Color(0x1E3A8A) },
+            { new Color(0x059669), new Color(0x064E3B) },
+            { new Color(0xDB2777), new Color(0x831843) },
+            { new Color(0xD97706), new Color(0x78350F) },
+            { new Color(0x7C3AED), new Color(0x4C1D95) },
+            { new Color(0x0891B2), new Color(0x164E63) },
     };
 
     private final UserRepository users;
@@ -120,35 +123,35 @@ public class DemoDataSeeder implements CommandLineRunner {
 
         // ----- instructors -----
         InstructorProfile sarahProfile = profile(sarah, "Senior Java Developer and Trainer",
-            "I have built backend systems for banks and startups for more than ten years and have taught "
-          + "over two thousand students how to write clean, testable Java.",
-            "Java, Spring Boot, Microservices", InstructorProfile.APPROVED, admin.getId(), null);
+                "I have built backend systems for banks and startups for more than ten years and have taught "
+                        + "over two thousand students how to write clean, testable Java.",
+                "Java, Spring Boot, Microservices", InstructorProfile.APPROVED, admin.getId(), null);
         qualification(sarahProfile, "DEGREE", "BSc in Computer Science and Engineering",
-            "Bangladesh University of Engineering and Technology", "Computer Science", 2008, 2012, true);
+                "Bangladesh University of Engineering and Technology", "Computer Science", 2008, 2012, true);
         qualification(sarahProfile, "CERTIFICATION", "Oracle Certified Professional, Java SE",
-            "Oracle", "Java", 2015, 2015, true);
+                "Oracle", "Java", 2015, 2015, true);
         link(sarahProfile, "LINKEDIN", "https://www.linkedin.com/in/demo-sarah-khan");
         link(sarahProfile, "GITHUB", "https://github.com/demo-sarah-khan");
         profiles.saveAndFlush(sarahProfile);
 
         InstructorProfile rahimProfile = profile(rahim, "Data Scientist and Educator",
-            "I work with data every day, turning messy spreadsheets and databases into decisions, and "
-          + "I love explaining statistics without the jargon.",
-            "Python, SQL, Machine Learning", InstructorProfile.APPROVED, admin.getId(), null);
+                "I work with data every day, turning messy spreadsheets and databases into decisions, and "
+                        + "I love explaining statistics without the jargon.",
+                "Python, SQL, Machine Learning", InstructorProfile.APPROVED, admin.getId(), null);
         qualification(rahimProfile, "DEGREE", "MSc in Statistics",
-            "University of Dhaka", "Statistics", 2012, 2014, true);
+                "University of Dhaka", "Statistics", 2012, 2014, true);
         link(rahimProfile, "LINKEDIN", "https://www.linkedin.com/in/demo-rahim-ahmed");
         link(rahimProfile, "WEBSITE", "https://example.com/rahim");
         profiles.saveAndFlush(rahimProfile);
 
         InstructorProfile nadiaProfile = profile(nadia, "Product Designer",
-            "I design apps and websites used by millions of people, and I teach the habits that make "
-          + "interfaces clear, kind and fast to build.",
-            "UI Design, UX Research, Figma", InstructorProfile.APPROVED, admin.getId(), null);
+                "I design apps and websites used by millions of people, and I teach the habits that make "
+                        + "interfaces clear, kind and fast to build.",
+                "UI Design, UX Research, Figma", InstructorProfile.APPROVED, admin.getId(), null);
         qualification(nadiaProfile, "DEGREE", "BA in Graphic Design",
-            "Chittagong University of Engineering and Technology", "Design", 2010, 2014, true);
+                "Chittagong University of Engineering and Technology", "Design", 2010, 2014, true);
         qualification(nadiaProfile, "EXPERIENCE", "Lead Product Designer, 8 years",
-            "Various technology companies", "Product design", 2016, 2024, true);
+                "Various technology companies", "Product design", 2016, 2024, true);
         link(nadiaProfile, "LINKEDIN", "https://www.linkedin.com/in/demo-nadia-islam");
         link(nadiaProfile, "PINTEREST", "https://www.pinterest.com/demo-nadia-islam");
         link(nadiaProfile, "INSTAGRAM", "https://www.instagram.com/demo.nadia.islam");
@@ -156,95 +159,124 @@ public class DemoDataSeeder implements CommandLineRunner {
 
         // ----- applications waiting for an admin -----
         InstructorProfile tanvirProfile = profile(tanvir, "Cloud Engineer",
-            "I run cloud infrastructure for a mid-sized company and would like to teach people how to "
-          + "deploy applications reliably.",
-            "AWS, Docker, Linux", InstructorProfile.PENDING, null, null);
+                "I run cloud infrastructure for a mid-sized company and would like to teach people how to "
+                        + "deploy applications reliably.",
+                "AWS, Docker, Linux", InstructorProfile.PENDING, null, null);
         qualification(tanvirProfile, "CERTIFICATION", "AWS Certified Solutions Architect, Associate",
-            "Amazon Web Services", "Cloud computing", 2022, 2022, false);
+                "Amazon Web Services", "Cloud computing", 2022, 2022, false);
         link(tanvirProfile, "GITHUB", "https://github.com/demo-tanvir-hasan");
         profiles.saveAndFlush(tanvirProfile);
 
         InstructorProfile mimProfile = profile(mim, "Language Teacher",
-            "I teach English to adults.",
-            "English", InstructorProfile.REJECTED, admin.getId(),
-            "Please upload a certificate that proves your teaching qualification and extend your bio "
-          + "so learners know what to expect.");
+                "I teach English to adults.",
+                "English", InstructorProfile.REJECTED, admin.getId(),
+                "Please upload a certificate that proves your teaching qualification and extend your bio "
+                        + "so learners know what to expect.");
         qualification(mimProfile, "EXPERIENCE", "English teacher, 3 years", "Local language school",
-            "English", 2021, 2024, false);
+                "English", 2021, 2024, false);
         profiles.saveAndFlush(mimProfile);
 
         // ----- courses -----
         course(sarahProfile, "Programming", "Java Programming for Beginners",
-            "Write your first real programs, step by step",
-            "A friendly introduction to Java for people who have never programmed. You will install the tools, "
-          + "learn the core language and finish by building small programs of your own.",
-            "BEGINNER", "English", "29.99", Course.PUBLISHED, null, false, new String[][] {
-                {"Getting started", "What is Java and why learn it", "Installing the JDK and an editor", "Your first program"},
-                {"The core language", "Variables and data types", "Making decisions and repeating work", "Writing methods"},
-                {"Object-oriented Java", "Classes and objects", "Inheritance and interfaces", "Lists, sets and maps"}});
+                "Write your first real programs, step by step",
+                "A friendly introduction to Java for people who have never programmed. You will install the tools, "
+                        + "learn the core language and finish by building small programs of your own.",
+                "BEGINNER", "English", "29.99", Course.PUBLISHED, null, false, new String[][] {
+                        { "Getting started", "What is Java and why learn it", "Installing the JDK and an editor",
+                                "Your first program" },
+                        { "The core language", "Variables and data types", "Making decisions and repeating work",
+                                "Writing methods" },
+                        { "Object-oriented Java", "Classes and objects", "Inheritance and interfaces",
+                                "Lists, sets and maps" } });
 
         course(sarahProfile, "Programming", "Spring Boot REST APIs from Scratch",
-            "Build and secure a real backend",
-            "Learn how professional teams build web backends with Spring Boot. You will design a REST API, "
-          + "connect it to a database, validate input and protect it with authentication.",
-            "INTERMEDIATE", "English", "49.00", Course.PUBLISHED, null, false, new String[][] {
-                {"Project setup", "How a Spring Boot application is structured", "Your first controller", "Configuration and profiles"},
-                {"Building the API", "Entities and repositories", "Services and validation", "Error handling"},
-                {"Securing the API", "Passwords and hashing", "Tokens and login", "Roles and permissions"}});
+                "Build and secure a real backend",
+                "Learn how professional teams build web backends with Spring Boot. You will design a REST API, "
+                        + "connect it to a database, validate input and protect it with authentication.",
+                "INTERMEDIATE", "English", "49.00", Course.PUBLISHED, null, false, new String[][] {
+                        { "Project setup", "How a Spring Boot application is structured", "Your first controller",
+                                "Configuration and profiles" },
+                        { "Building the API", "Entities and repositories", "Services and validation",
+                                "Error handling" },
+                        { "Securing the API", "Passwords and hashing", "Tokens and login", "Roles and permissions" } });
 
         course(sarahProfile, "Programming", "Advanced Java Concurrency",
-            "Threads, locks and the memory model without the fear",
-            "A deep dive into writing correct concurrent programs. This course is still being recorded, "
-          + "so its video lessons are empty until the instructor uploads them.",
-            "ADVANCED", "English", "59.00", Course.DRAFT, null, true, new String[][] {
-                {"Threads in practice", "Creating and joining threads", "Shared state and race conditions", "Locks and atomics"},
-                {"Higher-level tools", "Executors and futures", "Concurrent collections", "Testing concurrent code"}});
+                "Threads, locks and the memory model without the fear",
+                "A deep dive into writing correct concurrent programs. This course is still being recorded, "
+                        + "so its video lessons are empty until the instructor uploads them.",
+                "ADVANCED", "English", "59.00", Course.DRAFT, null, true, new String[][] {
+                        { "Threads in practice", "Creating and joining threads", "Shared state and race conditions",
+                                "Locks and atomics" },
+                        { "Higher-level tools", "Executors and futures", "Concurrent collections",
+                                "Testing concurrent code" } });
 
         course(rahimProfile, "Data Science", "Data Analysis with Python",
-            "From a messy spreadsheet to a clear answer",
-            "Learn to load, clean and explore data with Python and pandas. Each section ends with a small "
-          + "project on realistic data so you can practise what you learned.",
-            "BEGINNER", "English", "39.50", Course.PUBLISHED, null, false, new String[][] {
-                {"Python for data work", "Setting up your environment", "Working with lists and dictionaries", "Reading files"},
-                {"Cleaning data", "Finding missing values", "Fixing types and duplicates", "Combining tables"},
-                {"Exploring and showing results", "Summary statistics", "Charts that tell a story", "Writing up your findings"}});
+                "From a messy spreadsheet to a clear answer",
+                "Learn to load, clean and explore data with Python and pandas. Each section ends with a small "
+                        + "project on realistic data so you can practise what you learned.",
+                "BEGINNER", "English", "39.50", Course.PUBLISHED, null, false, new String[][] {
+                        { "Python for data work", "Setting up your environment", "Working with lists and dictionaries",
+                                "Reading files" },
+                        { "Cleaning data", "Finding missing values", "Fixing types and duplicates",
+                                "Combining tables" },
+                        { "Exploring and showing results", "Summary statistics", "Charts that tell a story",
+                                "Writing up your findings" } });
 
         course(rahimProfile, "Programming", "SQL in a Weekend",
-            "Ask databases real questions with a free, short course",
-            "A free, fast introduction to SQL. In a few hours you will be able to read data from tables, "
-          + "combine tables and summarise results like an analyst.",
-            "ALL_LEVELS", "English", "0.00", Course.PUBLISHED, null, false, new String[][] {
-                {"Reading data", "Tables, rows and columns", "SELECT and WHERE", "Sorting and limiting"},
-                {"Combining and summarising", "Joins explained with pictures", "GROUP BY and aggregates", "Subqueries"}});
+                "Ask databases real questions with a free, short course",
+                "A free, fast introduction to SQL. In a few hours you will be able to read data from tables, "
+                        + "combine tables and summarise results like an analyst.",
+                "ALL_LEVELS", "English", "0.00", Course.PUBLISHED, null, false, new String[][] {
+                        { "Reading data", "Tables, rows and columns", "SELECT and WHERE", "Sorting and limiting" },
+                        { "Combining and summarising", "Joins explained with pictures", "GROUP BY and aggregates",
+                                "Subqueries" } });
 
         course(rahimProfile, "Data Science", "Machine Learning Basics",
-            "Understand how models learn, before you use a library",
-            "An intuitive tour of the main ideas of machine learning: features, training, overfitting and "
-          + "evaluation, explained with small examples you can follow on paper.",
-            "INTERMEDIATE", "English", "44.00", Course.SUBMITTED, null, false, new String[][] {
-                {"The big picture", "What machine learning is and is not", "Supervised and unsupervised learning", "Features and labels"},
-                {"Training models", "Linear regression", "Classification", "Overfitting and how to spot it"},
-                {"Measuring success", "Train and test data", "Accuracy, precision and recall", "Next steps"}});
+                "Understand how models learn, before you use a library",
+                "An intuitive tour of the main ideas of machine learning: features, training, overfitting and "
+                        + "evaluation, explained with small examples you can follow on paper.",
+                "INTERMEDIATE", "English", "44.00", Course.SUBMITTED, null, false, new String[][] {
+                        { "The big picture", "What machine learning is and is not",
+                                "Supervised and unsupervised learning", "Features and labels" },
+                        { "Training models", "Linear regression", "Classification", "Overfitting and how to spot it" },
+                        { "Measuring success", "Train and test data", "Accuracy, precision and recall",
+                                "Next steps" } });
 
         course(nadiaProfile, "Design", "UI Design Fundamentals",
-            "The rules behind interfaces that feel right",
-            "Learn the building blocks of good interface design: layout, colour, typography and spacing. "
-          + "You will practise by improving real screens, not by memorising rules.",
-            "BEGINNER", "English", "24.99", Course.PUBLISHED, null, false, new String[][] {
-                {"Seeing like a designer", "What makes an interface clear", "Hierarchy and contrast", "Layout and spacing"},
-                {"Colour and type", "Choosing a colour palette", "Typography basics", "Accessibility from the start"},
-                {"Putting it together", "Designing a sign-up screen", "Reviewing your own work", "Building a small portfolio"}});
+                "The rules behind interfaces that feel right",
+                "Learn the building blocks of good interface design: layout, colour, typography and spacing. "
+                        + "You will practise by improving real screens, not by memorising rules.",
+                "BEGINNER", "English", "24.99", Course.PUBLISHED, null, false, new String[][] {
+                        { "Seeing like a designer", "What makes an interface clear", "Hierarchy and contrast",
+                                "Layout and spacing" },
+                        { "Colour and type", "Choosing a colour palette", "Typography basics",
+                                "Accessibility from the start" },
+                        { "Putting it together", "Designing a sign-up screen", "Reviewing your own work",
+                                "Building a small portfolio" } });
+
+        course(sarahProfile, "Programming", "Mathematical Programming With Fortran",
+                "Lets bring the math from paper to screen",
+                "Learn way of mathematical programmming: Number System, Vector, Scaler and Computational Geometry. "
+                        + "You will practise by improving real screens, not by memorising rules.",
+                "Intermediate", "Bangla", "24.99", Course.PUBLISHED, null, false, new String[][] {
+                        { "Seeing like a designer", "What makes an interface clear", "Hierarchy and contrast",
+                                "Layout and spacing" },
+                        { "Colour and type", "Choosing a colour palette", "Typography basics",
+                                "Accessibility from the start" },
+                        { "Putting it together", "Designing a sign-up screen", "Reviewing your own work",
+                                "Building a small portfolio" } });
 
         course(nadiaProfile, "Design", "Figma for Product Designers",
-            "Work faster with components and auto layout",
-            "A hands-on course on Figma for people who want to design whole products, not single screens. "
-          + "It covers components, variants, auto layout and design systems.",
-            "INTERMEDIATE", "English", "34.00", Course.REJECTED,
-            "The lessons are too short and there are not enough practical examples. Please add at least one "
-          + "full exercise per section and expand the description.",
-            false, new String[][] {
-                {"Figma essentials", "The interface in ten minutes", "Frames and layers", "Reusable components"},
-                {"Systems", "Variants and properties", "Auto layout", "Building a design system"}});
+                "Work faster with components and auto layout",
+                "A hands-on course on Figma for people who want to design whole products, not single screens. "
+                        + "It covers components, variants, auto layout and design systems.",
+                "INTERMEDIATE", "English", "34.00", Course.REJECTED,
+                "The lessons are too short and there are not enough practical examples. Please add at least one "
+                        + "full exercise per section and expand the description.",
+                false, new String[][] {
+                        { "Figma essentials", "The interface in ten minutes", "Frames and layers",
+                                "Reusable components" },
+                        { "Systems", "Variants and properties", "Auto layout", "Building a design system" } });
     }
 
     // =====================================================================
@@ -273,7 +305,7 @@ public class DemoDataSeeder implements CommandLineRunner {
     }
 
     private InstructorProfile profile(User user, String headline, String bio, String expertise,
-                                      String status, Long reviewerId, String rejectionReason) {
+            String status, Long reviewerId, String rejectionReason) {
         InstructorProfile p = new InstructorProfile();
         p.setUser(user);
         p.setHeadline(headline);
@@ -290,7 +322,7 @@ public class DemoDataSeeder implements CommandLineRunner {
     }
 
     private void qualification(InstructorProfile p, String type, String title, String institution,
-                               String field, int startYear, int endYear, boolean verified) {
+            String field, int startYear, int endYear, boolean verified) {
         Qualification q = new Qualification();
         q.setInstructor(p);
         q.setType(type);
@@ -325,13 +357,14 @@ public class DemoDataSeeder implements CommandLineRunner {
     }
 
     /**
-     * outline: one row per section. Element 0 is the section title, the rest are lesson titles.
+     * outline: one row per section. Element 0 is the section title, the rest are
+     * lesson titles.
      * The second lesson of every section is a PDF; the others are text lessons.
      * With withVideo, an empty VIDEO lesson is added at the end of each section.
      */
     private void course(InstructorProfile instructor, String categoryName, String title, String subtitle,
-                        String description, String level, String language, String price, String status,
-                        String rejectionReason, boolean withVideo, String[][] outline) {
+            String description, String level, String language, String price, String status,
+            String rejectionReason, boolean withVideo, String[][] outline) {
         Category category = categoryByName.get(categoryName);
         if (category == null) {
             throw new IllegalStateException("Unknown category " + categoryName);
@@ -392,15 +425,15 @@ public class DemoDataSeeder implements CommandLineRunner {
                     lesson.setFileContentType("application/pdf");
                     lesson.setFileSizeBytes((long) pdf.length);
                     if (!freeAssigned) {
-                        lesson.setFreePreview(true);   // first PDF of the course is a free preview
+                        lesson.setFreePreview(true); // first PDF of the course is a free preview
                         freeAssigned = true;
                     }
                 } else {
                     lesson.setType("TEXT");
                     lesson.setTitle(row[i]);
                     lesson.setTextContent(row[i] + ": this lesson walks through the key ideas step by step "
-                        + "with worked examples. Read it slowly, try the examples yourself and note down "
-                        + "any questions you still have.");
+                            + "with worked examples. Read it slowly, try the examples yourself and note down "
+                            + "any questions you still have.");
                 }
                 section.getLessons().add(lesson);
             }
@@ -411,7 +444,7 @@ public class DemoDataSeeder implements CommandLineRunner {
                 video.setPosition(lessonPosition);
                 video.setType("VIDEO");
                 video.setTitle(row[0] + " - video lecture");
-                section.getLessons().add(video);   // no file on purpose: upload one in the editor
+                section.getLessons().add(video); // no file on purpose: upload one in the editor
             }
             c.getSections().add(section);
         }
@@ -497,12 +530,12 @@ public class DemoDataSeeder implements CommandLineRunner {
         String stream = "BT /F1 18 Tf 72 720 Td (" + safe + ") Tj ET";
 
         List<String> objects = List.of(
-            "<< /Type /Catalog /Pages 2 0 R >>",
-            "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-            "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R "
-                + "/Resources << /Font << /F1 5 0 R >> >> >>",
-            "<< /Length " + stream.length() + " >>\nstream\n" + stream + "\nendstream",
-            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
+                "<< /Type /Catalog /Pages 2 0 R >>",
+                "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+                "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R "
+                        + "/Resources << /Font << /F1 5 0 R >> >> >>",
+                "<< /Length " + stream.length() + " >>\nstream\n" + stream + "\nendstream",
+                "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
 
         StringBuilder pdf = new StringBuilder("%PDF-1.4\n");
         List<Integer> offsets = new ArrayList<>();
@@ -516,7 +549,7 @@ public class DemoDataSeeder implements CommandLineRunner {
             pdf.append(String.format(Locale.ROOT, "%010d 00000 n \n", offset));
         }
         pdf.append("trailer\n<< /Size ").append(objects.size() + 1).append(" /Root 1 0 R >>\n")
-           .append("startxref\n").append(xref).append("\n%%EOF\n");
+                .append("startxref\n").append(xref).append("\n%%EOF\n");
 
         return pdf.toString().getBytes(StandardCharsets.US_ASCII);
     }
