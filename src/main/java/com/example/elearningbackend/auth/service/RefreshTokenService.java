@@ -1,5 +1,7 @@
-package com.example.elearningbackend.auth;
+package com.example.elearningbackend.auth.service;
 
+import com.example.elearningbackend.auth.entity.RefreshToken;
+import com.example.elearningbackend.auth.repository.RefreshTokenRepository;
 import com.example.elearningbackend.user.User;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;

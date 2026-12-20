@@ -1,4 +1,4 @@
-package com.example.elearningbackend.auth;
+package com.example.elearningbackend.auth.dto;
 
 import jakarta.validation.constraints.NotBlank;
 

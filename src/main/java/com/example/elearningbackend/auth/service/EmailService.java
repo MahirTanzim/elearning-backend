@@ -1,4 +1,4 @@
-package com.example.elearningbackend.auth;
+package com.example.elearningbackend.auth.service;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

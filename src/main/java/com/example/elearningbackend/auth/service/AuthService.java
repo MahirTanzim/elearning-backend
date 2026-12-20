@@ -1,5 +1,9 @@
-package com.example.elearningbackend.auth;
+package com.example.elearningbackend.auth.service;
 
+import com.example.elearningbackend.auth.dto.AuthResponse;
+import com.example.elearningbackend.auth.dto.LoginRequest;
+import com.example.elearningbackend.auth.dto.RefreshRequest;
+import com.example.elearningbackend.auth.dto.RegisterRequest;
 import com.example.elearningbackend.security.JwtService;
 import com.example.elearningbackend.user.*;
 import lombok.RequiredArgsConstructor;

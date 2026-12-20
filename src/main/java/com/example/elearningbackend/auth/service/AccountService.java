@@ -1,5 +1,8 @@
-package com.example.elearningbackend.auth;
+package com.example.elearningbackend.auth.service;
 
+import com.example.elearningbackend.auth.entity.UserToken;
+import com.example.elearningbackend.auth.repository.RefreshTokenRepository;
+import com.example.elearningbackend.auth.repository.UserTokenRepository;
 import com.example.elearningbackend.security.TokenUtil;
 import com.example.elearningbackend.user.User;
 import com.example.elearningbackend.user.UserRepository;

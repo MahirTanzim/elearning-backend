@@ -1,4 +1,4 @@
-package com.example.elearningbackend.auth;
+package com.example.elearningbackend.auth.entity;
 
 import com.example.elearningbackend.user.User;
 import jakarta.persistence.*;

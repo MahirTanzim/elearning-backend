@@ -1,4 +1,4 @@
-package com.example.elearningbackend.auth;
+package com.example.elearningbackend.auth.service;
 
 import com.example.elearningbackend.security.JwtService;
 import com.example.elearningbackend.user.*;
