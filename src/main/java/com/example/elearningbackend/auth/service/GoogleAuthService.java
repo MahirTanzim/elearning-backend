@@ -1,7 +1,10 @@
 package com.example.elearningbackend.auth.service;
 
 import com.example.elearningbackend.security.JwtService;
-import com.example.elearningbackend.user.*;
+import com.example.elearningbackend.user.entity.Role;
+import com.example.elearningbackend.user.entity.User;
+import com.example.elearningbackend.user.repository.RoleRepository;
+import com.example.elearningbackend.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;

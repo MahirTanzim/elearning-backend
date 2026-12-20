@@ -2,7 +2,7 @@ package com.example.elearningbackend.auth.service;
 
 import com.example.elearningbackend.auth.entity.RefreshToken;
 import com.example.elearningbackend.auth.repository.RefreshTokenRepository;
-import com.example.elearningbackend.user.User;
+import com.example.elearningbackend.user.entity.User;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;

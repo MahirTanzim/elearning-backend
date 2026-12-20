@@ -1,6 +1,6 @@
 package com.example.elearningbackend.course.entity;
 
-import com.example.elearningbackend.instructor.InstructorProfile;
+import com.example.elearningbackend.instructor.entity.InstructorProfile;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

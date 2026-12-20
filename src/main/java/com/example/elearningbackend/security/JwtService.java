@@ -1,7 +1,7 @@
 package com.example.elearningbackend.security;
 
-import com.example.elearningbackend.user.Role;
-import com.example.elearningbackend.user.User;
+import com.example.elearningbackend.user.entity.Role;
+import com.example.elearningbackend.user.entity.User;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;

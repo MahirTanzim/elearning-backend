@@ -1,4 +1,4 @@
-package com.example.elearningbackend.instructor;
+package com.example.elearningbackend.instructor.dto;
 
 import java.util.List;
 

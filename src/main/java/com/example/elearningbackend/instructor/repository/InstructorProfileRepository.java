@@ -1,5 +1,6 @@
-package com.example.elearningbackend.instructor;
+package com.example.elearningbackend.instructor.repository;
 
+import com.example.elearningbackend.instructor.entity.InstructorProfile;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.EntityGraph;

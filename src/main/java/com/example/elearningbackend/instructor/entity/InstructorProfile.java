@@ -1,6 +1,6 @@
-package com.example.elearningbackend.instructor;
+package com.example.elearningbackend.instructor.entity;
 
-import com.example.elearningbackend.user.User;
+import com.example.elearningbackend.user.entity.User;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;

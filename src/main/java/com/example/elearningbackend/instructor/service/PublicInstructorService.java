@@ -1,8 +1,11 @@
-package com.example.elearningbackend.instructor;
+package com.example.elearningbackend.instructor.service;
 
-import com.example.elearningbackend.instructor.PublicInstructorDtos.*;
+import com.example.elearningbackend.instructor.dto.PublicInstructorDtos.*;
+import com.example.elearningbackend.instructor.entity.InstructorProfile;
+import com.example.elearningbackend.instructor.entity.Qualification;
+import com.example.elearningbackend.instructor.repository.InstructorProfileRepository;
 import com.example.elearningbackend.user.AvatarUrls;
-import com.example.elearningbackend.user.User;
+import com.example.elearningbackend.user.entity.User;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

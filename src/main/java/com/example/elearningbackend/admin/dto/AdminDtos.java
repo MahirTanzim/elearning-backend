@@ -1,9 +1,9 @@
 package com.example.elearningbackend.admin.dto;
 
-import com.example.elearningbackend.instructor.ApplicationDtos.*;
+import com.example.elearningbackend.instructor.dto.ApplicationDtos.*;
 import com.example.elearningbackend.admin.entity.AuditLog;
-import com.example.elearningbackend.instructor.InstructorProfile;
-import com.example.elearningbackend.user.User;
+import com.example.elearningbackend.instructor.entity.InstructorProfile;
+import com.example.elearningbackend.user.entity.User;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;

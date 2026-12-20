@@ -1,5 +1,6 @@
-package com.example.elearningbackend.storage;
+package com.example.elearningbackend.storage.controller;
 
+import com.example.elearningbackend.storage.service.StorageService;
 import java.time.Duration;
 import java.util.regex.Pattern;
 import lombok.RequiredArgsConstructor;

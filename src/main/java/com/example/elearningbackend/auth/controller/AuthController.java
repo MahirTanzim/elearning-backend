@@ -9,7 +9,7 @@ import com.example.elearningbackend.auth.dto.ResetPasswordRequest;
 import com.example.elearningbackend.auth.dto.TokenRequest;
 import com.example.elearningbackend.auth.service.AccountService;
 import com.example.elearningbackend.auth.service.AuthService;
-import com.example.elearningbackend.user.UserResponse;
+import com.example.elearningbackend.user.dto.UserResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

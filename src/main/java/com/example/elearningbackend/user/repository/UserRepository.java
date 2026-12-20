@@ -1,5 +1,6 @@
-package com.example.elearningbackend.user;
+package com.example.elearningbackend.user.repository;
 
+import com.example.elearningbackend.user.entity.User;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 

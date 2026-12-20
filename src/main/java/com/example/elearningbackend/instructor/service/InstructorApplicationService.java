@@ -1,9 +1,13 @@
-package com.example.elearningbackend.instructor;
+package com.example.elearningbackend.instructor.service;
 
-import com.example.elearningbackend.instructor.ApplicationDtos.*;
+import com.example.elearningbackend.instructor.dto.ApplicationDtos.*;
+import com.example.elearningbackend.instructor.entity.InstructorProfile;
+import com.example.elearningbackend.instructor.entity.Qualification;
+import com.example.elearningbackend.instructor.entity.SocialLink;
+import com.example.elearningbackend.instructor.repository.InstructorProfileRepository;
 import com.example.elearningbackend.storage.StorageCleanup;
-import com.example.elearningbackend.user.User;
-import com.example.elearningbackend.user.UserRepository;
+import com.example.elearningbackend.user.entity.User;
+import com.example.elearningbackend.user.repository.UserRepository;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.time.LocalDateTime;

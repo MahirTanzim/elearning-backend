@@ -1,6 +1,7 @@
-package com.example.elearningbackend.instructor;
+package com.example.elearningbackend.instructor.controller;
 
-import com.example.elearningbackend.instructor.ApplicationDtos.ApplicationResponse;
+import com.example.elearningbackend.instructor.dto.ApplicationDtos.ApplicationResponse;
+import com.example.elearningbackend.instructor.service.QualificationDocumentService;
 import java.nio.charset.StandardCharsets;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.Resource;

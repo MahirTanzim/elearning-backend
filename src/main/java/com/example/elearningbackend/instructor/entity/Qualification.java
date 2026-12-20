@@ -1,4 +1,4 @@
-package com.example.elearningbackend.instructor;
+package com.example.elearningbackend.instructor.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;

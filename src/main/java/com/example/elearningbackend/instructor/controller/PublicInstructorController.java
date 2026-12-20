@@ -1,6 +1,7 @@
-package com.example.elearningbackend.instructor;
+package com.example.elearningbackend.instructor.controller;
 
-import com.example.elearningbackend.instructor.PublicInstructorDtos.*;
+import com.example.elearningbackend.instructor.dto.PublicInstructorDtos.*;
+import com.example.elearningbackend.instructor.service.PublicInstructorService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;

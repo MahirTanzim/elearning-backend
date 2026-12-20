@@ -6,7 +6,7 @@ import com.example.elearningbackend.course.entity.Lesson;
 import com.example.elearningbackend.course.repository.CourseRepository;
 import com.example.elearningbackend.storage.ImageChecks;
 import com.example.elearningbackend.storage.StorageCleanup;
-import com.example.elearningbackend.storage.StorageService;
+import com.example.elearningbackend.storage.service.StorageService;
 import java.io.IOException;
 import java.io.InputStream;
 import lombok.RequiredArgsConstructor;

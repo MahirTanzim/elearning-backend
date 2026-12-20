@@ -1,6 +1,7 @@
-package com.example.elearningbackend.instructor;
+package com.example.elearningbackend.instructor.controller;
 
-import com.example.elearningbackend.instructor.ApplicationDtos.*;
+import com.example.elearningbackend.instructor.dto.ApplicationDtos.*;
+import com.example.elearningbackend.instructor.service.InstructorApplicationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

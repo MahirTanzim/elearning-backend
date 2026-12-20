@@ -1,7 +1,10 @@
-package com.example.elearningbackend.user;
+package com.example.elearningbackend.user.service;
 
 import com.example.elearningbackend.storage.StorageCleanup;
-import com.example.elearningbackend.storage.StorageService;
+import com.example.elearningbackend.storage.service.StorageService;
+import com.example.elearningbackend.user.dto.UserResponse;
+import com.example.elearningbackend.user.entity.User;
+import com.example.elearningbackend.user.repository.UserRepository;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.Iterator;

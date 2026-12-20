@@ -1,6 +1,6 @@
 package com.example.elearningbackend.auth.entity;
 
-import com.example.elearningbackend.user.User;
+import com.example.elearningbackend.user.entity.User;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import lombok.Getter;

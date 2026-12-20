@@ -1,5 +1,8 @@
-package com.example.elearningbackend.user;
+package com.example.elearningbackend.user.dto;
 
+import com.example.elearningbackend.user.AvatarUrls;
+import com.example.elearningbackend.user.entity.Role;
+import com.example.elearningbackend.user.entity.User;
 import java.util.Set;
 import java.util.stream.Collectors;
 

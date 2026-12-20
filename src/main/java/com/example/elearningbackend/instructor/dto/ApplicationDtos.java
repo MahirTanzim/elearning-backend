@@ -1,5 +1,6 @@
-package com.example.elearningbackend.instructor;
+package com.example.elearningbackend.instructor.dto;
 
+import com.example.elearningbackend.instructor.entity.InstructorProfile;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;

@@ -1,5 +1,8 @@
-package com.example.elearningbackend.user;
+package com.example.elearningbackend.user.controller;
 
+import com.example.elearningbackend.user.dto.UserResponse;
+import com.example.elearningbackend.user.entity.User;
+import com.example.elearningbackend.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;

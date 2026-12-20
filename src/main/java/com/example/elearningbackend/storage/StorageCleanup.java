@@ -1,6 +1,7 @@
 package com.example.elearningbackend.storage;
 
 import lombok.RequiredArgsConstructor;
+import com.example.elearningbackend.storage.service.StorageService;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;

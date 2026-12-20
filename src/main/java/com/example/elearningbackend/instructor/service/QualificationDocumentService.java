@@ -1,8 +1,13 @@
-package com.example.elearningbackend.instructor;
+package com.example.elearningbackend.instructor.service;
 
-import com.example.elearningbackend.instructor.ApplicationDtos.ApplicationResponse;
+import com.example.elearningbackend.instructor.dto.ApplicationDtos.ApplicationResponse;
+import com.example.elearningbackend.instructor.entity.InstructorProfile;
+import com.example.elearningbackend.instructor.entity.Qualification;
+import com.example.elearningbackend.instructor.entity.QualificationDocument;
+import com.example.elearningbackend.instructor.repository.InstructorProfileRepository;
+import com.example.elearningbackend.instructor.repository.QualificationDocumentRepository;
 import com.example.elearningbackend.storage.StorageCleanup;
-import com.example.elearningbackend.storage.StorageService;
+import com.example.elearningbackend.storage.service.StorageService;
 import java.io.IOException;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;

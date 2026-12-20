@@ -1,4 +1,4 @@
-package com.example.elearningbackend.storage;
+package com.example.elearningbackend.storage.service;
 
 import java.io.InputStream;
 import org.springframework.core.io.Resource;

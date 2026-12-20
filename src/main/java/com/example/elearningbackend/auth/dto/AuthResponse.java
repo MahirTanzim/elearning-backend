@@ -1,6 +1,6 @@
 package com.example.elearningbackend.auth.dto;
 
-import com.example.elearningbackend.user.UserResponse;
+import com.example.elearningbackend.user.dto.UserResponse;
 
 public record AuthResponse(
         String accessToken,

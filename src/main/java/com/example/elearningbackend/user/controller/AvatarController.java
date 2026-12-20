@@ -1,5 +1,7 @@
-package com.example.elearningbackend.user;
+package com.example.elearningbackend.user.controller;
 
+import com.example.elearningbackend.user.dto.UserResponse;
+import com.example.elearningbackend.user.service.AvatarService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
