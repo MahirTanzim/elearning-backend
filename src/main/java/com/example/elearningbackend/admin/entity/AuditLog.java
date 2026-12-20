@@ -1,4 +1,4 @@
-package com.example.elearningbackend.admin;
+package com.example.elearningbackend.admin.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;

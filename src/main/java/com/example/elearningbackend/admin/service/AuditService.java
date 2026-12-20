@@ -1,7 +1,10 @@
-package com.example.elearningbackend.admin;
+package com.example.elearningbackend.admin.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import com.example.elearningbackend.admin.entity.AuditLog;
+import com.example.elearningbackend.admin.repository.AuditLogRepository;
 
 @Service
 @RequiredArgsConstructor

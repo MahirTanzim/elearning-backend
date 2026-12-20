@@ -1,7 +1,11 @@
-package com.example.elearningbackend.admin;
+package com.example.elearningbackend.admin.controller;
 
-import com.example.elearningbackend.admin.AdminCourseDtos.*;
-import com.example.elearningbackend.admin.AdminDtos.RejectRequest;
+import com.example.elearningbackend.admin.dto.AdminCourseDtos;
+import com.example.elearningbackend.admin.dto.AdminDtos;
+import com.example.elearningbackend.admin.dto.AdminCourseDtos.*;
+import com.example.elearningbackend.admin.dto.AdminDtos.RejectRequest;
+import com.example.elearningbackend.admin.service.AdminCourseService;
+
 import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;

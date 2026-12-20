@@ -1,6 +1,9 @@
-package com.example.elearningbackend.admin;
+package com.example.elearningbackend.admin.controller;
 
-import com.example.elearningbackend.admin.AdminDtos.AuditLogResponse;
+import com.example.elearningbackend.admin.dto.AdminDtos;
+import com.example.elearningbackend.admin.dto.AdminDtos.AuditLogResponse;
+import com.example.elearningbackend.admin.repository.AuditLogRepository;
+
 import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;

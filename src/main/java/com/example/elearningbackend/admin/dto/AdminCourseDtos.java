@@ -1,4 +1,4 @@
-package com.example.elearningbackend.admin;
+package com.example.elearningbackend.admin.dto;
 
 import com.example.elearningbackend.course.Course;
 import com.example.elearningbackend.course.CourseDtos.CourseDetail;

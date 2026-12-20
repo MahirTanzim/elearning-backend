@@ -1,6 +1,6 @@
-package com.example.elearningbackend.admin;
+package com.example.elearningbackend.admin.service;
 
-import com.example.elearningbackend.admin.AdminDtos.*;
+import com.example.elearningbackend.admin.dto.AdminDtos.*;
 import com.example.elearningbackend.auth.service.EmailService;
 import com.example.elearningbackend.instructor.InstructorProfile;
 import com.example.elearningbackend.instructor.InstructorProfileRepository;
