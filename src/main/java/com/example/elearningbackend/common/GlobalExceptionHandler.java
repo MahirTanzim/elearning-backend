@@ -2,6 +2,8 @@ package com.example.elearningbackend.common;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -39,5 +41,13 @@ public class GlobalExceptionHandler {
         body.put("status", 413);
         body.put("message", "File is too large (max 5 MB)");
         return ResponseEntity.status(413).body(body);
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<Map<String, Object>> handleConflict(DataIntegrityViolationException ex) {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("status", 409);
+        body.put("message", "This was already done or conflicts with existing data");
+        return ResponseEntity.status(409).body(body);
     }
 }

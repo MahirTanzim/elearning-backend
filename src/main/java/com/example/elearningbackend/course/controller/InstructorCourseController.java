@@ -1,6 +1,4 @@
 package com.example.elearningbackend.course.controller;
-
-import com.example.elearningbackend.course.dto.CourseDtos;
 import com.example.elearningbackend.course.dto.CourseDtos.*;
 import com.example.elearningbackend.course.service.CourseService;
 

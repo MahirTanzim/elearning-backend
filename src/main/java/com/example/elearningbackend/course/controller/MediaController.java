@@ -17,8 +17,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.elearningbackend.course.service.LessonMediaService;
-import com.example.elearningbackend.course.service.LessonMediaService.FileLink;
-import com.example.elearningbackend.course.service.LessonMediaService.MediaFile;
 
 @RestController
 @RequiredArgsConstructor

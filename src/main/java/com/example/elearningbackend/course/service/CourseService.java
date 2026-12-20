@@ -12,6 +12,8 @@ import com.example.elearningbackend.course.repository.LessonRepository;
 import com.example.elearningbackend.course.repository.SectionRepository;
 import com.example.elearningbackend.instructor.entity.InstructorProfile;
 import com.example.elearningbackend.instructor.repository.InstructorProfileRepository;
+import com.example.elearningbackend.order.repository.OrderItemRepository;
+import com.example.elearningbackend.enrollment.repository.EnrollmentRepository;
 import java.math.BigDecimal;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -39,6 +41,8 @@ public class CourseService {
     private static final int MAX_SECTIONS = 30;
     private static final int MAX_LESSONS = 50;
 
+    private final EnrollmentRepository enrollments;
+    private final OrderItemRepository orderItems;
     private final CourseRepository courses;
     private final SectionRepository sections;
     private final LessonRepository lessons;
@@ -82,11 +86,16 @@ public class CourseService {
         return CourseDetail.from(courses.saveAndFlush(course));
     }
 
-@Transactional
+    @Transactional
     public void delete(Long userId, Long courseId) {
         Course course = ownedCourse(userId, courseId);
         requireEditable(course);
 
+        if (enrollments.existsByCourseId(courseId) || orderItems.existsByCourseId(courseId)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "This course has orders or learners and cannot be deleted");
+        }
+        
         if (course.getThumbnailKey() != null) {
             cleanup.deleteAfterCommit(course.getThumbnailKey());
         }
@@ -325,6 +334,7 @@ public class CourseService {
     private ResponseStatusException bad(String message) {
         return new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
     }
+
     private void scheduleFileCleanup(Lesson lesson) {
         if (lesson.getFileKey() != null) {
             cleanup.deleteAfterCommit(lesson.getFileKey());

@@ -7,6 +7,8 @@ import com.example.elearningbackend.course.repository.CourseRepository;
 import com.example.elearningbackend.instructor.entity.InstructorProfile;
 import com.example.elearningbackend.storage.StorageCleanup;
 import com.example.elearningbackend.user.entity.User;
+import com.example.elearningbackend.order.repository.OrderItemRepository;
+import com.example.elearningbackend.enrollment.repository.EnrollmentRepository;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
@@ -22,12 +24,14 @@ import org.springframework.web.server.ResponseStatusException;
 public class AdminCourseService {
 
     private static final Set<String> LISTABLE = Set.of(
-        Course.SUBMITTED, Course.PUBLISHED, Course.REJECTED, Course.UNPUBLISHED);
+            Course.SUBMITTED, Course.PUBLISHED, Course.REJECTED, Course.UNPUBLISHED);
 
     private final CourseRepository courses;
     private final AuditService audit;
     private final EmailService emailService;
     private final StorageCleanup cleanup;
+    private final EnrollmentRepository enrollments;
+    private final OrderItemRepository orderItems;
 
     @Value("${app.frontend-url}")
     private String frontendUrl;
@@ -39,8 +43,8 @@ public class AdminCourseService {
             throw bad("Unknown status");
         }
         return courses.findByStatusOrderBySubmittedAtAsc(wanted).stream()
-            .map(AdminCourseSummary::from)
-            .toList();
+                .map(AdminCourseSummary::from)
+                .toList();
     }
 
     @Transactional(readOnly = true)
@@ -67,9 +71,9 @@ public class AdminCourseService {
         audit.log(adminId, "APPROVE_COURSE", "COURSE", c.getId(), c.getTitle());
         User owner = instructor.getUser();
         emailService.sendAfterCommit(owner.getEmail(), "Your course is published",
-            "Hi " + owner.getFullName() + ",\n\n"
-          + "Your course \"" + c.getTitle() + "\" was approved and is now published.\n"
-          + frontendUrl + "/instructor/courses/" + c.getId());
+                "Hi " + owner.getFullName() + ",\n\n"
+                        + "Your course \"" + c.getTitle() + "\" was approved and is now published.\n"
+                        + frontendUrl + "/instructor/courses/" + c.getId());
         return AdminCourseDetail.from(c);
     }
 
@@ -86,10 +90,10 @@ public class AdminCourseService {
         audit.log(adminId, "REJECT_COURSE", "COURSE", c.getId(), c.getTitle() + ": " + cleanReason);
         User owner = c.getInstructor().getUser();
         emailService.sendAfterCommit(owner.getEmail(), "Your course needs changes",
-            "Hi " + owner.getFullName() + ",\n\n"
-          + "Your course \"" + c.getTitle() + "\" could not be published yet.\n\n"
-          + "Reason: " + cleanReason + "\n\n"
-          + "Fix the problems and submit it again: " + frontendUrl + "/instructor/courses/" + c.getId());
+                "Hi " + owner.getFullName() + ",\n\n"
+                        + "Your course \"" + c.getTitle() + "\" could not be published yet.\n\n"
+                        + "Reason: " + cleanReason + "\n\n"
+                        + "Fix the problems and submit it again: " + frontendUrl + "/instructor/courses/" + c.getId());
         return AdminCourseDetail.from(c);
     }
 
@@ -105,10 +109,10 @@ public class AdminCourseService {
         audit.log(adminId, "UNPUBLISH_COURSE", "COURSE", c.getId(), c.getTitle() + ": " + cleanReason);
         User owner = c.getInstructor().getUser();
         emailService.sendAfterCommit(owner.getEmail(), "Your course was unpublished",
-            "Hi " + owner.getFullName() + ",\n\n"
-          + "Your course \"" + c.getTitle() + "\" was taken offline.\n\n"
-          + "Reason: " + cleanReason + "\n\n"
-          + "You can fix it and submit it again: " + frontendUrl + "/instructor/courses/" + c.getId());
+                "Hi " + owner.getFullName() + ",\n\n"
+                        + "Your course \"" + c.getTitle() + "\" was taken offline.\n\n"
+                        + "Reason: " + cleanReason + "\n\n"
+                        + "You can fix it and submit it again: " + frontendUrl + "/instructor/courses/" + c.getId());
         return AdminCourseDetail.from(c);
     }
 
@@ -116,6 +120,11 @@ public class AdminCourseService {
     public void delete(Long adminId, Long id, String reason) {
         Course c = findReviewable(id);
         String cleanReason = cleanReason(reason);
+
+        if (enrollments.existsByCourseId(id) || orderItems.existsByCourseId(id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "This course has orders or learners. Unpublish it instead of deleting it");
+        }
         User owner = c.getInstructor().getUser();
         String title = c.getTitle();
 
@@ -124,22 +133,23 @@ public class AdminCourseService {
             cleanup.deleteAfterCommit(c.getThumbnailKey());
         }
         c.getSections().forEach(s -> s.getLessons().forEach(l -> {
-            if (l.getFileKey() != null) cleanup.deleteAfterCommit(l.getFileKey());
+            if (l.getFileKey() != null)
+                cleanup.deleteAfterCommit(l.getFileKey());
         }));
         courses.delete(c);
 
         audit.log(adminId, "DELETE_COURSE", "COURSE", id, title + ": " + cleanReason);
         emailService.sendAfterCommit(owner.getEmail(), "Your course was removed",
-            "Hi " + owner.getFullName() + ",\n\n"
-          + "Your course \"" + title + "\" was removed from the platform.\n\n"
-          + "Reason: " + cleanReason);
+                "Hi " + owner.getFullName() + ",\n\n"
+                        + "Your course \"" + title + "\" was removed from the platform.\n\n"
+                        + "Reason: " + cleanReason);
     }
 
     // ---------- helpers ----------
 
     private Course findReviewable(Long id) {
         Course c = courses.findById(id)
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Course not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Course not found"));
         if (Course.DRAFT.equals(c.getStatus())) {
             // drafts are private: admins have no business reading them
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Course not found");
@@ -150,7 +160,7 @@ public class AdminCourseService {
     private void requireStatus(Course c, String expected) {
         if (!expected.equals(c.getStatus())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
-                "This course is " + c.getStatus() + ", so this action is not possible");
+                    "This course is " + c.getStatus() + ", so this action is not possible");
         }
     }
 

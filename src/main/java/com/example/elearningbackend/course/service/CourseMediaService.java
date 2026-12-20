@@ -7,6 +7,10 @@ import com.example.elearningbackend.course.repository.CourseRepository;
 import com.example.elearningbackend.storage.ImageChecks;
 import com.example.elearningbackend.storage.StorageCleanup;
 import com.example.elearningbackend.storage.service.StorageService;
+import com.example.elearningbackend.enrollment.entity.Enrollment;
+import com.example.elearningbackend.enrollment.repository.EnrollmentRepository;
+import com.example.elearningbackend.instructor.entity.InstructorProfile;
+
 import java.io.IOException;
 import java.io.InputStream;
 import lombok.RequiredArgsConstructor;
@@ -30,6 +34,7 @@ public class CourseMediaService {
     private final StorageService storage;
     private final StorageCleanup cleanup;
     private final ImageChecks images;
+    private final EnrollmentRepository enrollments; // next to the other fields
 
     // ---------- lesson files ----------
 
@@ -45,7 +50,8 @@ public class CourseMediaService {
             throw bad("Text lessons do not have a file");
         }
 
-        if (file.isEmpty()) throw bad("The file is empty");
+        if (file.isEmpty())
+            throw bad("The file is empty");
         long limit = video ? MAX_VIDEO_BYTES : MAX_PDF_BYTES;
         if (file.getSize() > limit) {
             throw bad("File is too large (max " + (limit / (1024 * 1024)) + " MB)");
@@ -65,7 +71,8 @@ public class CourseMediaService {
                 throw bad("This lesson needs an MP4 or WebM video");
             }
         } else {
-            if (!isPdf(header)) throw bad("This lesson needs a PDF file");
+            if (!isPdf(header))
+                throw bad("This lesson needs a PDF file");
             extension = "pdf";
             contentType = "application/pdf";
         }
@@ -81,11 +88,12 @@ public class CourseMediaService {
         String oldKey = lesson.getFileKey();
         lesson.setFileKey(key);
         lesson.setFileName(safeName(file.getOriginalFilename(), extension));
-        lesson.setFileContentType(contentType);   // our detected type, never the client's claim
+        lesson.setFileContentType(contentType); // our detected type, never the client's claim
         lesson.setFileSizeBytes(file.getSize());
         lesson.setDurationSeconds(video && durationSeconds != null
-            && durationSeconds >= 1 && durationSeconds <= MAX_DURATION_SECONDS ? durationSeconds : null);
-        if (oldKey != null) cleanup.deleteAfterCommit(oldKey);
+                && durationSeconds >= 1 && durationSeconds <= MAX_DURATION_SECONDS ? durationSeconds : null);
+        if (oldKey != null)
+            cleanup.deleteAfterCommit(oldKey);
 
         return CourseDetail.from(courses.saveAndFlush(course));
     }
@@ -114,8 +122,10 @@ public class CourseMediaService {
         Course course = courseService.ownedCourse(userId, courseId);
         courseService.requireEditable(course);
 
-        if (file.isEmpty()) throw bad("The file is empty");
-        if (file.getSize() > MAX_THUMBNAIL_BYTES) throw bad("Image is too large (max 2 MB)");
+        if (file.isEmpty())
+            throw bad("The file is empty");
+        if (file.getSize() > MAX_THUMBNAIL_BYTES)
+            throw bad("Image is too large (max 2 MB)");
 
         byte[] data;
         try {
@@ -125,7 +135,8 @@ public class CourseMediaService {
         }
 
         String extension = images.detectExtension(data);
-        if (extension == null) throw bad("Only PNG and JPG images are allowed");
+        if (extension == null)
+            throw bad("Only PNG and JPG images are allowed");
         images.requireDimensions(data, 320, 180, 4000, 4000);
 
         String key = storage.store("thumbnails", data, extension);
@@ -133,7 +144,8 @@ public class CourseMediaService {
 
         String oldKey = course.getThumbnailKey();
         course.setThumbnailKey(key);
-        if (oldKey != null) cleanup.deleteAfterCommit(oldKey);
+        if (oldKey != null)
+            cleanup.deleteAfterCommit(oldKey);
 
         return CourseDetail.from(courses.saveAndFlush(course));
     }
@@ -161,21 +173,23 @@ public class CourseMediaService {
     }
 
     private boolean isPdf(byte[] h) {
-        return startsWith(h, 0x25, 0x50, 0x44, 0x46, 0x2D);                 // %PDF-
+        return startsWith(h, 0x25, 0x50, 0x44, 0x46, 0x2D); // %PDF-
     }
 
     private boolean isMp4(byte[] h) {
-        return h.length >= 8 && h[4] == 0x66 && h[5] == 0x74 && h[6] == 0x79 && h[7] == 0x70;   // "ftyp" at byte 4
+        return h.length >= 8 && h[4] == 0x66 && h[5] == 0x74 && h[6] == 0x79 && h[7] == 0x70; // "ftyp" at byte 4
     }
 
     private boolean isWebm(byte[] h) {
-        return startsWith(h, 0x1A, 0x45, 0xDF, 0xA3);                       // EBML header (WebM and MKV)
+        return startsWith(h, 0x1A, 0x45, 0xDF, 0xA3); // EBML header (WebM and MKV)
     }
 
     private boolean startsWith(byte[] data, int... signature) {
-        if (data.length < signature.length) return false;
+        if (data.length < signature.length)
+            return false;
         for (int i = 0; i < signature.length; i++) {
-            if ((data[i] & 0xFF) != signature[i]) return false;
+            if ((data[i] & 0xFF) != signature[i])
+                return false;
         }
         return true;
     }
@@ -185,11 +199,29 @@ public class CourseMediaService {
         String name = original == null ? "" : original.replace('\\', '/');
         name = name.substring(name.lastIndexOf('/') + 1);
         name = name.replaceAll("[^A-Za-z0-9._ -]", "_").trim();
-        if (name.length() > 100) name = name.substring(name.length() - 100);
+        if (name.length() > 100)
+            name = name.substring(name.length() - 100);
         return name.isBlank() ? "file." + extension : name;
     }
 
     private ResponseStatusException bad(String message) {
         return new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
+    }
+
+    private boolean canView(Long userId, boolean isAdmin, Lesson lesson) {
+        Course course = lesson.getSection().getCourse();
+        if (isAdmin)
+            return true;
+        if (course.getInstructor().getUser().getId().equals(userId))
+            return true;
+
+        // paid learners keep access even if the course is later unpublished
+        if (enrollments.existsByUserIdAndCourseIdAndStatus(userId, course.getId(), Enrollment.ACTIVE)) {
+            return true;
+        }
+
+        boolean instructorActive = InstructorProfile.APPROVED.equals(course.getInstructor().getApplicationStatus())
+                && "ACTIVE".equals(course.getInstructor().getUser().getStatus());
+        return lesson.isFreePreview() && Course.PUBLISHED.equals(course.getStatus()) && instructorActive;
     }
 }
