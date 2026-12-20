@@ -1,7 +1,8 @@
 package com.example.elearningbackend.admin.dto;
 
-import com.example.elearningbackend.course.Course;
-import com.example.elearningbackend.course.CourseDtos.CourseDetail;
+import com.example.elearningbackend.course.dto.CourseDtos.CourseDetail;
+import com.example.elearningbackend.course.entity.Course;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 

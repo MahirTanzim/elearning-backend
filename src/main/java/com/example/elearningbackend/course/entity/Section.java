@@ -1,4 +1,4 @@
-package com.example.elearningbackend.course;
+package com.example.elearningbackend.course.entity;
 
 import jakarta.persistence.*;
 import java.util.ArrayList;

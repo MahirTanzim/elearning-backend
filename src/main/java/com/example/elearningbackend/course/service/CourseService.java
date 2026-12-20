@@ -1,7 +1,15 @@
-package com.example.elearningbackend.course;
+package com.example.elearningbackend.course.service;
 
 import com.example.elearningbackend.storage.StorageCleanup;
-import com.example.elearningbackend.course.CourseDtos.*;
+import com.example.elearningbackend.course.dto.CourseDtos.*;
+import com.example.elearningbackend.course.entity.Category;
+import com.example.elearningbackend.course.entity.Course;
+import com.example.elearningbackend.course.entity.Lesson;
+import com.example.elearningbackend.course.entity.Section;
+import com.example.elearningbackend.course.repository.CategoryRepository;
+import com.example.elearningbackend.course.repository.CourseRepository;
+import com.example.elearningbackend.course.repository.LessonRepository;
+import com.example.elearningbackend.course.repository.SectionRepository;
 import com.example.elearningbackend.instructor.InstructorProfile;
 import com.example.elearningbackend.instructor.InstructorProfileRepository;
 import java.math.BigDecimal;

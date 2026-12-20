@@ -1,6 +1,9 @@
-package com.example.elearningbackend.course;
+package com.example.elearningbackend.course.service;
 
-import com.example.elearningbackend.course.CourseDtos.CourseDetail;
+import com.example.elearningbackend.course.dto.CourseDtos.CourseDetail;
+import com.example.elearningbackend.course.entity.Course;
+import com.example.elearningbackend.course.entity.Lesson;
+import com.example.elearningbackend.course.repository.CourseRepository;
 import com.example.elearningbackend.storage.ImageChecks;
 import com.example.elearningbackend.storage.StorageCleanup;
 import com.example.elearningbackend.storage.StorageService;

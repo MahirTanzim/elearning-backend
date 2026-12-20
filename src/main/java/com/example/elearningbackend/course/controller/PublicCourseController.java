@@ -1,6 +1,9 @@
-package com.example.elearningbackend.course;
+package com.example.elearningbackend.course.controller;
 
-import com.example.elearningbackend.course.PublicCourseDtos.*;
+import com.example.elearningbackend.course.dto.PublicCourseDtos;
+import com.example.elearningbackend.course.dto.PublicCourseDtos.*;
+import com.example.elearningbackend.course.service.PublicCourseService;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 

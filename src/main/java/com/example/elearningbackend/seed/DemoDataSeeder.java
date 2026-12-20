@@ -1,11 +1,11 @@
 package com.example.elearningbackend.seed;
 
-import com.example.elearningbackend.course.Category;
-import com.example.elearningbackend.course.CategoryRepository;
-import com.example.elearningbackend.course.Course;
-import com.example.elearningbackend.course.CourseRepository;
-import com.example.elearningbackend.course.Lesson;
-import com.example.elearningbackend.course.Section;
+import com.example.elearningbackend.course.entity.Category;
+import com.example.elearningbackend.course.entity.Course;
+import com.example.elearningbackend.course.entity.Lesson;
+import com.example.elearningbackend.course.entity.Section;
+import com.example.elearningbackend.course.repository.CategoryRepository;
+import com.example.elearningbackend.course.repository.CourseRepository;
 import com.example.elearningbackend.instructor.InstructorProfile;
 import com.example.elearningbackend.instructor.InstructorProfileRepository;
 import com.example.elearningbackend.instructor.Qualification;

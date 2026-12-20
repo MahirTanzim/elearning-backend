@@ -1,6 +1,10 @@
-package com.example.elearningbackend.course;
+package com.example.elearningbackend.course.controller;
 
-import com.example.elearningbackend.course.CourseDtos.CourseDetail;
+import com.example.elearningbackend.course.dto.CourseDtos;
+import com.example.elearningbackend.course.dto.CourseDtos.CourseDetail;
+import com.example.elearningbackend.course.service.CourseSubmissionService;
+import com.example.elearningbackend.course.service.CourseSubmissionService.Readiness;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;

@@ -1,6 +1,9 @@
-package com.example.elearningbackend.course;
+package com.example.elearningbackend.course.controller;
 
-import com.example.elearningbackend.course.CourseDtos.CourseDetail;
+import com.example.elearningbackend.course.dto.CourseDtos;
+import com.example.elearningbackend.course.dto.CourseDtos.CourseDetail;
+import com.example.elearningbackend.course.service.CourseMediaService;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;

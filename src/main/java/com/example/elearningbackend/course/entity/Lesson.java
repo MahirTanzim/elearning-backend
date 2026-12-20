@@ -1,4 +1,4 @@
-package com.example.elearningbackend.course;
+package com.example.elearningbackend.course.entity;
 
 import java.math.BigInteger;
 

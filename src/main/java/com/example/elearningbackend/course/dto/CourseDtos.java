@@ -1,10 +1,15 @@
-package com.example.elearningbackend.course;
+package com.example.elearningbackend.course.dto;
 
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.List;
+
+import com.example.elearningbackend.course.entity.Category;
+import com.example.elearningbackend.course.entity.Course;
+import com.example.elearningbackend.course.entity.Lesson;
+import com.example.elearningbackend.course.entity.Section;
 
 public final class CourseDtos {
 

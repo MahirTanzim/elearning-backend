@@ -1,4 +1,4 @@
-package com.example.elearningbackend.course;
+package com.example.elearningbackend.course.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

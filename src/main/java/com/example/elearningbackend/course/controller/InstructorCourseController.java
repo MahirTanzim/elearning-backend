@@ -1,6 +1,9 @@
-package com.example.elearningbackend.course;
+package com.example.elearningbackend.course.controller;
 
-import com.example.elearningbackend.course.CourseDtos.*;
+import com.example.elearningbackend.course.dto.CourseDtos;
+import com.example.elearningbackend.course.dto.CourseDtos.*;
+import com.example.elearningbackend.course.service.CourseService;
+
 import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;

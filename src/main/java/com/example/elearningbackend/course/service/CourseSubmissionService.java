@@ -1,6 +1,11 @@
-package com.example.elearningbackend.course;
+package com.example.elearningbackend.course.service;
 
-import com.example.elearningbackend.course.CourseDtos.CourseDetail;
+import com.example.elearningbackend.course.dto.CourseDtos.CourseDetail;
+import com.example.elearningbackend.course.entity.Course;
+import com.example.elearningbackend.course.entity.Lesson;
+import com.example.elearningbackend.course.entity.Section;
+import com.example.elearningbackend.course.repository.CourseRepository;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
