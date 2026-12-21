@@ -28,4 +28,6 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Long> {
 
     @EntityGraph(attributePaths = { "course", "course.instructor", "course.instructor.user" })
     List<Enrollment> findByUserIdOrderByEnrolledAtDesc(Long userId);
+
+    boolean existsByUserIdAndCourseInstructorIdAndStatus(Long userId, Long instructorId, String status);
 }

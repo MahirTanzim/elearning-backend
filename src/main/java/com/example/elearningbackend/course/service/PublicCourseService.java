@@ -35,7 +35,7 @@ public class PublicCourseService {
 
     private static final Set<String> LEVELS = Set.of("BEGINNER", "INTERMEDIATE", "ADVANCED", "ALL_LEVELS");
     private static final Set<String> PRICES = Set.of("free", "paid");
-    private static final Set<String> SORTS = Set.of("newest", "price_asc", "price_desc", "title");
+    private static final Set<String> SORTS = Set.of("newest", "price_asc", "price_desc", "title", "rating");
     private static final int MAX_SIZE = 24;
     private static final int MAX_QUERY_LENGTH = 100;
 
@@ -43,62 +43,68 @@ public class PublicCourseService {
 
     @Transactional(readOnly = true)
     public PageResponse<CourseCard> search(String q, String category, String level, String price,
-                                           Long instructorId, String sort, int page, int size) {
-        if (level != null && !LEVELS.contains(level)) throw bad("Unknown level");
-        if (price != null && !PRICES.contains(price)) throw bad("Unknown price filter");
+            Long instructorId, String sort, int page, int size) {
+        if (level != null && !LEVELS.contains(level))
+            throw bad("Unknown level");
+        if (price != null && !PRICES.contains(price))
+            throw bad("Unknown price filter");
         String sortKey = (sort == null || sort.isBlank()) ? "newest" : sort;
-        if (!SORTS.contains(sortKey)) throw bad("Unknown sort");
+        if (!SORTS.contains(sortKey))
+            throw bad("Unknown sort");
 
         String text = q == null ? "" : q.trim();
-        if (text.length() > MAX_QUERY_LENGTH) text = text.substring(0, MAX_QUERY_LENGTH);
+        if (text.length() > MAX_QUERY_LENGTH)
+            text = text.substring(0, MAX_QUERY_LENGTH);
 
         int safePage = Math.max(0, Math.min(page, 1000));
         int safeSize = Math.max(1, Math.min(size, MAX_SIZE));
 
         Page<Course> result = courses.findAll(
-            filters(text, category, level, price, instructorId),
-            PageRequest.of(safePage, safeSize, sortFor(sortKey)));
+                filters(text, category, level, price, instructorId),
+                PageRequest.of(safePage, safeSize, sortFor(sortKey)));
 
         return new PageResponse<>(
-            result.getContent().stream().map(this::toCard).toList(),
-            result.getNumber(), result.getSize(), result.getTotalElements(), result.getTotalPages());
+                result.getContent().stream().map(this::toCard).toList(),
+                result.getNumber(), result.getSize(), result.getTotalElements(), result.getTotalPages());
     }
 
     @Transactional(readOnly = true)
     public PublicCourse get(String slug) {
         Course c = courses.findBySlugAndStatus(slug, Course.PUBLISHED)
-            .filter(this::instructorIsActive)
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Course not found"));
+                .filter(this::instructorIsActive)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Course not found"));
 
         InstructorProfile profile = c.getInstructor();
         User owner = profile.getUser();
 
         List<PublicSection> sections = c.getSections().stream()
-            .sorted(Comparator.comparingInt(Section::getPosition))
-            .map(s -> new PublicSection(s.getId(), s.getTitle(), s.getPosition(),
-                s.getLessons().stream()
-                    .sorted(Comparator.comparingInt(Lesson::getPosition))
-                    .map(this::toPublicLesson)
-                    .toList()))
-            .toList();
+                .sorted(Comparator.comparingInt(Section::getPosition))
+                .map(s -> new PublicSection(s.getId(), s.getTitle(), s.getPosition(),
+                        s.getLessons().stream()
+                                .sorted(Comparator.comparingInt(Lesson::getPosition))
+                                .map(this::toPublicLesson)
+                                .toList()))
+                .toList();
 
         int lessonCount = sections.stream().mapToInt(s -> s.lessons().size()).sum();
         long totalSeconds = sections.stream()
-            .flatMap(s -> s.lessons().stream())
-            .map(PublicLesson::durationSeconds)
-            .filter(Objects::nonNull)
-            .mapToLong(Integer::longValue)
-            .sum();
+                .flatMap(s -> s.lessons().stream())
+                .map(PublicLesson::durationSeconds)
+                .filter(Objects::nonNull)
+                .mapToLong(Integer::longValue)
+                .sum();
 
         return new PublicCourse(
-            c.getId(), c.getSlug(), c.getTitle(), c.getSubtitle(), c.getDescription(),
-            CourseDtos.thumbnailUrlOf(c), c.getPrice(), c.getCurrency(), c.getLevel(), c.getLanguage(),
-            c.getCategory().getName(), c.getCategory().getSlug(),
-            lines(c.getWhatYouLearn()), lines(c.getRequirements()),
-            c.getPublishedAt(), sections.size(), lessonCount, totalSeconds,
-            new InstructorBox(profile.getId(), owner.getFullName(), AvatarUrls.of(owner),
-                profile.getHeadline(), profile.getExpertise()),
-            sections);
+                c.getId(), c.getSlug(), c.getTitle(), c.getSubtitle(), c.getDescription(),
+                CourseDtos.thumbnailUrlOf(c), c.getPrice(), c.getCurrency(), c.getLevel(), c.getLanguage(),
+                c.getCategory().getName(), c.getCategory().getSlug(),
+                c.getAvgRating(), c.getRatingCount(),
+                lines(c.getWhatYouLearn()), lines(c.getRequirements()),
+                c.getPublishedAt(), sections.size(), lessonCount, totalSeconds,
+                new InstructorBox(profile.getId(), owner.getFullName(), AvatarUrls.of(owner),
+                        profile.getHeadline(), profile.getExpertise(), profile.getAvgRating(),
+                        profile.getRatingCount()),
+                sections);
     }
 
     // ---------- helpers ----------
@@ -117,9 +123,9 @@ public class PublicCourseService {
             if (!text.isEmpty()) {
                 String pattern = "%" + escapeLike(text.toLowerCase(Locale.ROOT)) + "%";
                 p.add(cb.or(
-                    cb.like(cb.lower(root.get("title")), pattern, '\\'),
-                    cb.like(cb.lower(root.get("subtitle")), pattern, '\\'),
-                    cb.like(cb.lower(owner.get("fullName")), pattern, '\\')));
+                        cb.like(cb.lower(root.get("title")), pattern, '\\'),
+                        cb.like(cb.lower(root.get("subtitle")), pattern, '\\'),
+                        cb.like(cb.lower(owner.get("fullName")), pattern, '\\')));
             }
             if (category != null && !category.isBlank()) {
                 p.add(cb.equal(root.join("category").get("slug"), category));
@@ -139,7 +145,10 @@ public class PublicCourseService {
         };
     }
 
-    /** Makes %, _ and \ plain characters, so a search for "%" does not match everything. */
+    /**
+     * Makes %, _ and \ plain characters, so a search for "%" does not match
+     * everything.
+     */
     private String escapeLike(String s) {
         return s.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
     }
@@ -148,35 +157,41 @@ public class PublicCourseService {
         // "id" is the final tie-breaker so pages never repeat or skip a course
         return switch (key) {
             case "price_asc" -> Sort.by(Sort.Order.asc("price"), Sort.Order.desc("publishedAt"), Sort.Order.desc("id"));
-            case "price_desc" -> Sort.by(Sort.Order.desc("price"), Sort.Order.desc("publishedAt"), Sort.Order.desc("id"));
+            case "price_desc" ->
+                Sort.by(Sort.Order.desc("price"), Sort.Order.desc("publishedAt"), Sort.Order.desc("id"));
             case "title" -> Sort.by(Sort.Order.asc("title"), Sort.Order.desc("id"));
+            case "rating" -> Sort.by(Sort.Order.desc("avgRating"), Sort.Order.desc("ratingCount"),
+                    Sort.Order.desc("publishedAt"), Sort.Order.desc("id"));
             default -> Sort.by(Sort.Order.desc("publishedAt"), Sort.Order.desc("id"));
         };
     }
 
     private boolean instructorIsActive(Course c) {
         return InstructorProfile.APPROVED.equals(c.getInstructor().getApplicationStatus())
-            && "ACTIVE".equals(c.getInstructor().getUser().getStatus());
+                && "ACTIVE".equals(c.getInstructor().getUser().getStatus());
     }
 
     private CourseCard toCard(Course c) {
         User owner = c.getInstructor().getUser();
         return new CourseCard(
-            c.getId(), c.getSlug(), c.getTitle(), c.getSubtitle(), CourseDtos.thumbnailUrlOf(c),
-            c.getPrice(), c.getCurrency(), c.getLevel(), c.getLanguage(),
-            c.getCategory().getName(), c.getCategory().getSlug(),
-            c.getInstructor().getId(), owner.getFullName(), AvatarUrls.of(owner));
+                c.getId(), c.getSlug(), c.getTitle(), c.getSubtitle(), CourseDtos.thumbnailUrlOf(c),
+                c.getPrice(), c.getCurrency(), c.getLevel(), c.getLanguage(),
+                c.getCategory().getName(), c.getCategory().getSlug(),
+                c.getAvgRating(), c.getRatingCount(),
+                c.getInstructor().getId(), owner.getFullName(), AvatarUrls.of(owner));
     }
 
     private PublicLesson toPublicLesson(Lesson l) {
-        // the text of a lesson is public only when the instructor marked it as a free preview
+        // the text of a lesson is public only when the instructor marked it as a free
+        // preview
         String previewText = l.isFreePreview() && "TEXT".equals(l.getType()) ? l.getTextContent() : null;
         return new PublicLesson(l.getId(), l.getTitle(), l.getType(), l.getPosition(),
-            l.isFreePreview(), l.getDurationSeconds(), l.getFileKey() != null, previewText);
+                l.isFreePreview(), l.getDurationSeconds(), l.getFileKey() != null, previewText);
     }
 
     private List<String> lines(String text) {
-        if (text == null) return List.of();
+        if (text == null)
+            return List.of();
         return Arrays.stream(text.split("\\R")).map(String::trim).filter(s -> !s.isEmpty()).toList();
     }
 

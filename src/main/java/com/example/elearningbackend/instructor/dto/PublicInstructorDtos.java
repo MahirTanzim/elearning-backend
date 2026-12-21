@@ -1,5 +1,6 @@
 package com.example.elearningbackend.instructor.dto;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public final class PublicInstructorDtos {
@@ -14,17 +15,21 @@ public final class PublicInstructorDtos {
     public record PublicSocialLink(String platform, String url) {
     }
 
-    public record InstructorCard(Long id, String fullName, String avatarUrl, String headline, String expertise) {
-    }
+       public record InstructorCard(
+        Long id, String fullName, String avatarUrl, String headline, String expertise,
+        BigDecimal avgRating, int ratingCount
+    ) {}
 
     public record InstructorPage(
-            Long id,
-            String fullName,
-            String avatarUrl,
-            String headline,
-            String bio,
-            String expertise,
-            List<PublicQualification> qualifications,
-            List<PublicSocialLink> socialLinks) {
-    }
+        Long id,
+        String fullName,
+        String avatarUrl,
+        String headline,
+        String bio,
+        String expertise,
+        List<PublicQualification> qualifications,
+        List<PublicSocialLink> socialLinks,
+        BigDecimal avgRating,
+        int ratingCount
+    ) {}
 }

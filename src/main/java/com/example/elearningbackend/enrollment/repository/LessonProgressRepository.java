@@ -18,6 +18,11 @@ public interface LessonProgressRepository extends JpaRepository<LessonProgress, 
 
     // one query for many enrollments: rows of [enrollmentId, completedCount]
     @Query("select p.enrollmentId, count(p) from LessonProgress p "
-         + "where p.enrollmentId in :ids and p.completed = true group by p.enrollmentId")
+            + "where p.enrollmentId in :ids and p.completed = true group by p.enrollmentId")
     List<Object[]> countCompletedByEnrollmentIds(@Param("ids") Collection<Long> ids);
+
+    @Query("select count(p) from LessonProgress p, Enrollment e "
+            + "where p.enrollmentId = e.id and e.user.id = :userId "
+            + "and e.course.instructor.id = :instructorId and e.status = 'ACTIVE' and p.completed = true")
+    long countCompletedForInstructor(@Param("userId") Long userId, @Param("instructorId") Long instructorId);
 }

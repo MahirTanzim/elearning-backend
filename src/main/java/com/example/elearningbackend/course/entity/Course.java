@@ -93,4 +93,10 @@ public class Course {
 
     @Column(name = "thumbnail_key")
     private String thumbnailKey;
+
+    @Column(name = "avg_rating", nullable = false, precision = 3, scale = 2)
+    private BigDecimal avgRating = BigDecimal.ZERO;
+
+    @Column(name = "rating_count", nullable = false)
+    private int ratingCount = 0;
 }

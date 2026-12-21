@@ -17,6 +17,7 @@ import com.example.elearningbackend.user.entity.Role;
 import com.example.elearningbackend.user.entity.User;
 import com.example.elearningbackend.user.repository.RoleRepository;
 import com.example.elearningbackend.user.repository.UserRepository;
+import org.springframework.core.annotation.Order;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.FontMetrics;
@@ -53,6 +54,7 @@ import org.springframework.transaction.support.TransactionTemplate;
  * password.
  */
 @Component
+@Order(1)
 @ConditionalOnProperty(name = "app.seed.demo", havingValue = "true")
 @RequiredArgsConstructor
 @Slf4j

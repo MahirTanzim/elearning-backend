@@ -1,5 +1,7 @@
 package com.example.elearningbackend.instructor.entity;
 
+import java.math.BigDecimal;
+import org.hibernate.annotations.DynamicUpdate;
 import com.example.elearningbackend.user.entity.User;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
@@ -11,6 +13,7 @@ import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+@DynamicUpdate
 @Entity
 @Table(name = "instructor_profiles")
 @Getter
@@ -69,4 +72,10 @@ public class InstructorProfile {
     @UpdateTimestamp
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
+    
+    @Column(name = "avg_rating", nullable = false, precision = 3, scale = 2)
+    private BigDecimal avgRating = BigDecimal.ZERO;
+
+    @Column(name = "rating_count", nullable = false)
+    private int ratingCount = 0;
 }
