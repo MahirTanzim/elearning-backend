@@ -1,6 +1,7 @@
 package com.example.elearningbackend.enrollment.dto;
 
 import com.example.elearningbackend.course.dto.CourseDtos;
+import com.example.elearningbackend.enrollment.dto.LearningDtos.ProgressSummary;
 import com.example.elearningbackend.enrollment.entity.Enrollment;
 import java.time.LocalDateTime;
 
@@ -12,14 +13,15 @@ public final class EnrollmentDtos {
 
     public record EnrolledCourse(
         Long courseId, String slug, String title, String thumbnailUrl, String instructorName,
-        String level, String courseStatus, LocalDateTime enrolledAt
+        String level, String courseStatus, LocalDateTime enrolledAt,
+        int progressPercent, int completedCount, int totalCount, LocalDateTime completedAt
     ) {
-
-        public static EnrolledCourse from(Enrollment e) {
+        public static EnrolledCourse from(Enrollment e, long done, long total) {
             var c = e.getCourse();
+            ProgressSummary progress = ProgressSummary.of(done, total);
             return new EnrolledCourse(c.getId(), c.getSlug(), c.getTitle(), CourseDtos.thumbnailUrlOf(c),
-                c.getInstructor().getUser().getFullName(), c.getLevel(), c.getStatus(), e.getEnrolledAt());
+                c.getInstructor().getUser().getFullName(), c.getLevel(), c.getStatus(), e.getEnrolledAt(),
+                progress.progressPercent(), progress.completedCount(), progress.totalCount(), e.getCompletedAt());
         }
-        
     }
 }
