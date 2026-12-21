@@ -1,7 +1,7 @@
 spring:
   datasource:
-    # url: jdbc:postgresql://localhost:5432/elearning
-    url: jdbc:postgresql://localhost:5433/elearning
+    url: jdbc:postgresql://localhost:5432/elearning
+    # url: jdbc:postgresql://localhost:5433/elearning
     username: postgres
     password: 1234
   servlet:
@@ -35,7 +35,7 @@ server:
 
 app:
   seed:
-    demo: ${SEED_DEMO:false}
+    demo: ${SEED_DEMO:true}
   frontend-url: http://localhost:5173
   storage:
     local-root: ${STORAGE_ROOT:./storage}

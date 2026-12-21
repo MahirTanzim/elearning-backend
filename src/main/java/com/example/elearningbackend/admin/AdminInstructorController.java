@@ -25,6 +25,7 @@ public class AdminInstructorController {
         return service.get(id);
     }
 
+    
     @PutMapping("/qualifications/{id}/verified")
     public ApplicationDetail verify(@AuthenticationPrincipal Jwt jwt,
             @PathVariable Long id,
@@ -36,8 +37,7 @@ public class AdminInstructorController {
     public ApplicationDetail approve(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
         return service.approve(adminId(jwt), id);
     }
-
-    @PostMapping("/instructor-applications/{id}/reject")
+     @PostMapping("/instructor-applications/{id}/reject")
     public ApplicationDetail reject(@AuthenticationPrincipal Jwt jwt,
             @PathVariable Long id,
             @Valid @RequestBody RejectRequest request) {
