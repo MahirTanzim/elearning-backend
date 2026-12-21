@@ -1,22 +1,23 @@
 package com.example.elearningbackend.seed;
 
-import com.example.elearningbackend.course.Category;
-import com.example.elearningbackend.course.CategoryRepository;
-import com.example.elearningbackend.course.Course;
-import com.example.elearningbackend.course.CourseRepository;
-import com.example.elearningbackend.course.Lesson;
-import com.example.elearningbackend.course.Section;
-import com.example.elearningbackend.instructor.InstructorProfile;
-import com.example.elearningbackend.instructor.InstructorProfileRepository;
-import com.example.elearningbackend.instructor.Qualification;
-import com.example.elearningbackend.instructor.QualificationDocument;
-import com.example.elearningbackend.instructor.SocialLink;
+import com.example.elearningbackend.course.entity.Category;
+import com.example.elearningbackend.course.entity.Course;
+import com.example.elearningbackend.course.entity.Lesson;
+import com.example.elearningbackend.course.entity.Section;
+import com.example.elearningbackend.course.repository.CategoryRepository;
+import com.example.elearningbackend.course.repository.CourseRepository;
+import com.example.elearningbackend.instructor.entity.InstructorProfile;
+import com.example.elearningbackend.instructor.entity.Qualification;
+import com.example.elearningbackend.instructor.entity.QualificationDocument;
+import com.example.elearningbackend.instructor.entity.SocialLink;
+import com.example.elearningbackend.instructor.repository.InstructorProfileRepository;
 import com.example.elearningbackend.storage.StorageCleanup;
-import com.example.elearningbackend.storage.StorageService;
-import com.example.elearningbackend.user.Role;
-import com.example.elearningbackend.user.RoleRepository;
-import com.example.elearningbackend.user.User;
-import com.example.elearningbackend.user.UserRepository;
+import com.example.elearningbackend.storage.service.StorageService;
+import com.example.elearningbackend.user.entity.Role;
+import com.example.elearningbackend.user.entity.User;
+import com.example.elearningbackend.user.repository.RoleRepository;
+import com.example.elearningbackend.user.repository.UserRepository;
+import org.springframework.core.annotation.Order;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.FontMetrics;
@@ -53,6 +54,7 @@ import org.springframework.transaction.support.TransactionTemplate;
  * password.
  */
 @Component
+@Order(1)
 @ConditionalOnProperty(name = "app.seed.demo", havingValue = "true")
 @RequiredArgsConstructor
 @Slf4j

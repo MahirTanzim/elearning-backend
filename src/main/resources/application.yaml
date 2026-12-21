@@ -34,6 +34,9 @@ server:
   port: 9090
 
 app:
+  payment:
+    provider: ${PAYMENT_PROVIDER:fake}
+    commission-percent: ${PLATFORM_COMMISSION_PERCENT:20}
   seed:
     demo: ${SEED_DEMO:true}
   frontend-url: http://localhost:5173

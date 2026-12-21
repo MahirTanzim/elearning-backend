@@ -1,5 +1,7 @@
 package com.example.elearningbackend.user;
 
+import com.example.elearningbackend.user.entity.User;
+
 public final class AvatarUrls {
 
     private AvatarUrls() {
