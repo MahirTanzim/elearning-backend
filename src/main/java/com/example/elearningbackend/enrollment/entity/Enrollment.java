@@ -41,4 +41,13 @@ public class Enrollment {
     @CreationTimestamp
     @Column(name = "enrolled_at", updatable = false)
     private LocalDateTime enrolledAt;
+
+    @Column(name = "last_lesson_id")
+    private Long lastLessonId;
+
+    @Column(name = "last_accessed_at")
+    private LocalDateTime lastAccessedAt;
+
+    @Column(name = "completed_at")
+    private LocalDateTime completedAt;
 }

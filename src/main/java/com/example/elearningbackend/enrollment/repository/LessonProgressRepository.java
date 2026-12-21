@@ -1,0 +1,23 @@
+package com.example.elearningbackend.enrollment.repository;
+
+import com.example.elearningbackend.enrollment.entity.LessonProgress;
+import java.util.Collection;
+import java.util.List;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+public interface LessonProgressRepository extends JpaRepository<LessonProgress, Long> {
+
+    List<LessonProgress> findByEnrollmentId(Long enrollmentId);
+
+    Optional<LessonProgress> findByEnrollmentIdAndLessonId(Long enrollmentId, Long lessonId);
+
+    long countByEnrollmentIdAndCompletedTrue(Long enrollmentId);
+
+    // one query for many enrollments: rows of [enrollmentId, completedCount]
+    @Query("select p.enrollmentId, count(p) from LessonProgress p "
+         + "where p.enrollmentId in :ids and p.completed = true group by p.enrollmentId")
+    List<Object[]> countCompletedByEnrollmentIds(@Param("ids") Collection<Long> ids);
+}

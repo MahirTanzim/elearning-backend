@@ -1,9 +1,14 @@
 package com.example.elearningbackend.enrollment.repository;
 
 import com.example.elearningbackend.enrollment.entity.Enrollment;
+import jakarta.persistence.LockModeType;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 public interface EnrollmentRepository extends JpaRepository<Enrollment, Long> {
 
@@ -13,6 +18,14 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Long> {
 
     boolean existsByCourseId(Long courseId);
 
-    @EntityGraph(attributePaths = {"course", "course.instructor", "course.instructor.user"})
+    Optional<Enrollment> findByUserIdAndCourseIdAndStatus(Long userId, Long courseId, String status);
+
+    // Locks the row until the transaction ends, so two progress saves cannot run at
+    // the same time.
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select e from Enrollment e where e.user.id = :userId and e.course.id = :courseId and e.status = 'ACTIVE'")
+    Optional<Enrollment> findActiveForUpdate(@Param("userId") Long userId, @Param("courseId") Long courseId);
+
+    @EntityGraph(attributePaths = { "course", "course.instructor", "course.instructor.user" })
     List<Enrollment> findByUserIdOrderByEnrolledAtDesc(Long userId);
 }
