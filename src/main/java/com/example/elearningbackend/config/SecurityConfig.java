@@ -50,7 +50,9 @@ public class SecurityConfig {
                                                 .requestMatchers(HttpMethod.GET, "/api/public/**", "/api/media")
                                                 .permitAll()
                                                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                                                .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+                                                .requestMatchers(HttpMethod.GET, "/v3/api-docs/**", "/swagger-ui/**",
+                                                                "/swagger-ui.html")
+                                                .permitAll()
                                                 .requestMatchers("/api/instructor/**").hasRole("INSTRUCTOR")
                                                 .anyRequest().authenticated())
                                 .exceptionHandling(ex -> ex

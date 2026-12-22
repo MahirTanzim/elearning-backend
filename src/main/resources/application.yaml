@@ -1,7 +1,7 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/elearning
-    # url: jdbc:postgresql://localhost:5433/elearning
+    # url: jdbc:postgresql://localhost:5432/elearning
+    url: jdbc:postgresql://localhost:5433/elearning
     username: postgres
     password: 1234
   servlet:
@@ -54,3 +54,9 @@ app:
     secret: ${JWT_SECRET:qwertyuioplkjhgfdsazxcvbnmpoiuytrewqasdfghjklzxcvbnm}
     access-token-minutes: 15
     refresh-token-days: 7
+    
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}
