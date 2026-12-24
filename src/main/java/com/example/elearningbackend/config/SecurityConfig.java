@@ -1,6 +1,6 @@
 package com.example.elearningbackend.config;
 
-import com.example.elearningbackend.security.OAuth2SuccessHandler;
+import com.example.elearningbackend.modules.auth.presentation.handler.OAuth2SuccessHandler;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -14,8 +14,8 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtAut
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
-import com.example.elearningbackend.security.BlockedUserFilter;
-import com.example.elearningbackend.security.BlockedUserRegistry;
+import com.example.elearningbackend.security.filter.BlockedUserFilter;
+import com.example.elearningbackend.security.service.BlockedUserRegistry;
 import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
 
 @Configuration

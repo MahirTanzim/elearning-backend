@@ -13,22 +13,22 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
-import com.example.elearningbackend.course.entity.Course;
-import com.example.elearningbackend.course.entity.Lesson;
-import com.example.elearningbackend.course.repository.CourseRepository;
-import com.example.elearningbackend.enrollment.entity.Enrollment;
-import com.example.elearningbackend.enrollment.entity.LessonProgress;
-import com.example.elearningbackend.enrollment.repository.EnrollmentRepository;
-import com.example.elearningbackend.enrollment.repository.LessonProgressRepository;
-import com.example.elearningbackend.instructor.entity.InstructorProfile;
-import com.example.elearningbackend.instructor.repository.InstructorProfileRepository;
-import com.example.elearningbackend.review.entity.CourseReview;
-import com.example.elearningbackend.review.entity.InstructorReview;
-import com.example.elearningbackend.review.repository.CourseReviewRepository;
-import com.example.elearningbackend.review.repository.InstructorReviewRepository;
-import com.example.elearningbackend.review.service.ReviewService;
-import com.example.elearningbackend.user.entity.User;
-import com.example.elearningbackend.user.repository.UserRepository;
+import com.example.elearningbackend.modules.courses.infrastructure.persistence.entity.Course;
+import com.example.elearningbackend.modules.courses.infrastructure.persistence.entity.Lesson;
+import com.example.elearningbackend.modules.courses.infrastructure.persistence.repository.CourseRepository;
+import com.example.elearningbackend.modules.enrollments.infrastructure.persistence.entity.Enrollment;
+import com.example.elearningbackend.modules.enrollments.infrastructure.persistence.repository.EnrollmentRepository;
+import com.example.elearningbackend.modules.learning.infrastructure.persistence.entity.LessonProgress;
+import com.example.elearningbackend.modules.learning.infrastructure.persistence.repository.LessonProgressRepository;
+import com.example.elearningbackend.modules.instructors.infrastructure.persistence.entity.InstructorProfile;
+import com.example.elearningbackend.modules.instructors.infrastructure.persistence.repository.InstructorProfileRepository;
+import com.example.elearningbackend.modules.reviews.application.service.ReviewService;
+import com.example.elearningbackend.modules.reviews.infrastructure.persistence.entity.CourseReview;
+import com.example.elearningbackend.modules.reviews.infrastructure.persistence.entity.InstructorReview;
+import com.example.elearningbackend.modules.reviews.infrastructure.persistence.repository.CourseReviewRepository;
+import com.example.elearningbackend.modules.reviews.infrastructure.persistence.repository.InstructorReviewRepository;
+import com.example.elearningbackend.modules.users.infrastructure.persistence.entity.User;
+import com.example.elearningbackend.modules.users.infrastructure.persistence.repository.UserRepository;
 
 /** Demo enrollments and reviews. Runs only with app.seed.demo=true, and only once. */
 @Component
