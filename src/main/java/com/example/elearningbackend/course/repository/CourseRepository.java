@@ -29,6 +29,9 @@ public interface CourseRepository extends JpaRepository<Course, Long>, JpaSpecif
 
     long countByInstructorId(Long instructorId);
 
+    long countByInstructorUserId(Long userId);
+
+
     @EntityGraph(attributePaths = {"category", "instructor", "instructor.user"})
     List<Course> findByStatusOrderBySubmittedAtAsc(String status);
 

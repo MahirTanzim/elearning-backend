@@ -18,13 +18,17 @@ public interface InstructorReviewRepository extends JpaRepository<InstructorRevi
     Optional<InstructorReview> findByInstructorIdAndUserId(Long instructorId, Long userId);
 
     @EntityGraph(attributePaths = "user")
-    Page<InstructorReview> findByInstructorId(Long instructorId, Pageable pageable);
+    Page<InstructorReview> findByInstructorIdAndUserStatus(Long instructorId, String userStatus, Pageable pageable);
+
+    List<InstructorReview> findByUserId(Long userId);
+
+    long countByUserId(Long userId);
 
     @Query("select avg(r.rating) as average, count(r) as total from InstructorReview r "
-         + "where r.instructor.id = :instructorId")
+         + "where r.instructor.id = :instructorId and r.user.status = 'ACTIVE'")
     RatingStats stats(@Param("instructorId") Long instructorId);
 
     @Query("select r.rating as rating, count(r) as total from InstructorReview r "
-         + "where r.instructor.id = :instructorId group by r.rating")
+         + "where r.instructor.id = :instructorId and r.user.status = 'ACTIVE' group by r.rating")
     List<RatingBucket> distribution(@Param("instructorId") Long instructorId);
 }

@@ -18,6 +18,7 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Long> {
 
     boolean existsByCourseId(Long courseId);
 
+    long countByUserId(Long userId);
     Optional<Enrollment> findByUserIdAndCourseIdAndStatus(Long userId, Long courseId, String status);
 
     // Locks the row until the transaction ends, so two progress saves cannot run at

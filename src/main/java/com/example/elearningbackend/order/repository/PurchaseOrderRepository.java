@@ -17,6 +17,8 @@ public interface PurchaseOrderRepository extends JpaRepository<PurchaseOrder, Lo
     @Query("select o from PurchaseOrder o where o.id = :id")
     Optional<PurchaseOrder> findByIdForUpdate(@Param("id") Long id);
 
+    long countByUserIdAndStatus(Long userId, String status);
+    
     @EntityGraph(attributePaths = "items")
     Optional<PurchaseOrder> findByIdAndUserId(Long id, Long userId);
 

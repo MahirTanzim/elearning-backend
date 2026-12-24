@@ -6,6 +6,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.stream.Collectors;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -63,17 +67,20 @@ public class ReviewService {
     @Transactional(readOnly = true)
     public ReviewList listForCourse(Long courseId, int page, int size) {
         Course course = courses.findById(courseId).filter(this::coursePublic).orElseThrow(this::notFound);
-        Page<CourseReview> result = courseReviews.findByCourseId(course.getId(), pageRequest(page, size));
-        return new ReviewList(courseSummary(course.getId()), toPage(result.map(r ->
-            new ReviewItem(r.getId(), displayName(r.getUser()), r.getRating(), r.getComment(), r.getCreatedAt()))));
+        Page<CourseReview> result = courseReviews.findByCourseIdAndUserStatus(course.getId(), "ACTIVE",
+                pageRequest(page, size));
+        return new ReviewList(courseSummary(course.getId()), toPage(result.map(r -> new ReviewItem(r.getId(),
+                displayName(r.getUser()), r.getRating(), r.getComment(), r.getCreatedAt()))));
     }
 
     @Transactional(readOnly = true)
     public ReviewList listForInstructor(Long instructorId, int page, int size) {
-        InstructorProfile p = instructors.findById(instructorId).filter(this::instructorPublic).orElseThrow(this::notFound);
-        Page<InstructorReview> result = instructorReviews.findByInstructorId(p.getId(), pageRequest(page, size));
-        return new ReviewList(instructorSummary(p.getId()), toPage(result.map(r ->
-            new ReviewItem(r.getId(), displayName(r.getUser()), r.getRating(), r.getComment(), r.getCreatedAt()))));
+        InstructorProfile p = instructors.findById(instructorId).filter(this::instructorPublic)
+                .orElseThrow(this::notFound);
+        Page<InstructorReview> result = instructorReviews.findByInstructorIdAndUserStatus(p.getId(), "ACTIVE",
+                pageRequest(page, size));
+        return new ReviewList(instructorSummary(p.getId()), toPage(result.map(r -> new ReviewItem(r.getId(),
+                displayName(r.getUser()), r.getRating(), r.getComment(), r.getCreatedAt()))));
     }
 
     // =====================================================================
@@ -132,7 +139,7 @@ public class ReviewService {
         InstructorProfile p = instructors.findById(instructorId).orElseThrow(this::notFound);
         String blocker = instructorBlocker(userId, p);
         MyReview mine = instructorReviews.findByInstructorIdAndUserId(instructorId, userId)
-            .map(this::instructorMine).orElse(null);
+                .map(this::instructorMine).orElse(null);
         return new ReviewState(blocker == null, blocker, mine);
     }
 
@@ -164,7 +171,7 @@ public class ReviewService {
     public RatingSummary deleteMyInstructorReview(Long userId, Long instructorId) {
         instructors.findByIdForUpdate(instructorId).orElseThrow(this::notFound);
         InstructorReview review = instructorReviews.findByInstructorIdAndUserId(instructorId, userId)
-            .orElseThrow(this::notFound);
+                .orElseThrow(this::notFound);
 
         instructorReviews.delete(review);
         instructorReviews.flush();
@@ -184,13 +191,32 @@ public class ReviewService {
         String cleanReason = cleanReason(reason);
 
         audit.log(adminId, "DELETE_COURSE_REVIEW", "COURSE_REVIEW", reviewId,
-            review.getCourse().getTitle() + " | " + review.getUser().getEmail() + " | " + review.getRating()
-          + " stars | " + excerpt(review.getComment()) + " | reason: " + cleanReason);
+                review.getCourse().getTitle() + " | " + review.getUser().getEmail() + " | " + review.getRating()
+                        + " stars | " + excerpt(review.getComment()) + " | reason: " + cleanReason);
 
         courseReviews.delete(review);
         courseReviews.flush();
         recalculateCourse(courseId);
     }
+
+     /** Recomputes every average this user's reviews count towards. Call it after their status changes. */
+ @Transactional
+ public void recalculateForUser(Long userId) {
+     // sorted, so two admins acting at once always lock rows in the same order (no deadlocks)
+     Set<Long> courseIds = courseReviews.findByUserId(userId).stream()
+         .map(r -> r.getCourse().getId())
+         .collect(Collectors.toCollection(TreeSet::new));
+     for (Long id : courseIds) {
+         courses.findByIdForUpdate(id).ifPresent(c -> recalculateCourse(id));
+     }
+
+     Set<Long> instructorIds = instructorReviews.findByUserId(userId).stream()
+         .map(r -> r.getInstructor().getId())
+         .collect(Collectors.toCollection(TreeSet::new));
+     for (Long id : instructorIds) {
+         instructors.findByIdForUpdate(id).ifPresent(p -> recalculateInstructor(id));
+     }
+ }
 
     @Transactional
     public void adminDeleteInstructorReview(Long adminId, Long reviewId, String reason) {
@@ -200,8 +226,9 @@ public class ReviewService {
         String cleanReason = cleanReason(reason);
 
         audit.log(adminId, "DELETE_INSTRUCTOR_REVIEW", "INSTRUCTOR_REVIEW", reviewId,
-            review.getInstructor().getUser().getEmail() + " | " + review.getUser().getEmail() + " | "
-          + review.getRating() + " stars | " + excerpt(review.getComment()) + " | reason: " + cleanReason);
+                review.getInstructor().getUser().getEmail() + " | " + review.getUser().getEmail() + " | "
+                        + review.getRating() + " stars | " + excerpt(review.getComment()) + " | reason: "
+                        + cleanReason);
 
         instructorReviews.delete(review);
         instructorReviews.flush();
@@ -220,20 +247,23 @@ public class ReviewService {
     public void recalculateInstructor(Long instructorId) {
         RatingStats s = instructorReviews.stats(instructorId);
         instructors.updateRating(instructorId, average(s.getAverage()),
-            s.getTotal() == null ? 0 : s.getTotal().intValue());
+                s.getTotal() == null ? 0 : s.getTotal().intValue());
     }
 
     // =====================================================================
     // Rules
     // =====================================================================
 
-    /** Returns null when this user may review the course, otherwise the reason why not. */
+    /**
+     * Returns null when this user may review the course, otherwise the reason why
+     * not.
+     */
     private String courseBlocker(Long userId, Course course) {
         if (course.getInstructor().getUser().getId().equals(userId)) {
             return "You cannot review your own course";
         }
         Enrollment enrollment = enrollments
-            .findByUserIdAndCourseIdAndStatus(userId, course.getId(), Enrollment.ACTIVE).orElse(null);
+                .findByUserIdAndCourseIdAndStatus(userId, course.getId(), Enrollment.ACTIVE).orElse(null);
         if (enrollment == null) {
             return "Only learners enrolled in this course can review it";
         }
@@ -245,7 +275,7 @@ public class ReviewService {
 
     private String instructorBlocker(Long userId, InstructorProfile p) {
         if (!instructorPublic(p)) {
-            throw notFound();   // a hidden instructor cannot be reviewed
+            throw notFound(); // a hidden instructor cannot be reviewed
         }
         if (p.getUser().getId().equals(userId)) {
             return "You cannot review yourself";
@@ -265,7 +295,7 @@ public class ReviewService {
 
     private boolean instructorPublic(InstructorProfile p) {
         return InstructorProfile.APPROVED.equals(p.getApplicationStatus())
-            && "ACTIVE".equals(p.getUser().getStatus());
+                && "ACTIVE".equals(p.getUser().getStatus());
     }
 
     private User activeUser(Long userId) {
@@ -303,8 +333,8 @@ public class ReviewService {
 
     private BigDecimal average(Double value) {
         return value == null
-            ? BigDecimal.ZERO.setScale(2)
-            : BigDecimal.valueOf(value).setScale(2, RoundingMode.HALF_UP);
+                ? BigDecimal.ZERO.setScale(2)
+                : BigDecimal.valueOf(value).setScale(2, RoundingMode.HALF_UP);
     }
 
     private MyReview courseMine(CourseReview r) {
@@ -318,16 +348,17 @@ public class ReviewService {
     /** "Karim Uddin" becomes "Karim U." */
     private String displayName(User u) {
         String[] parts = u.getFullName().trim().split("\\s+");
-        if (parts.length == 1) return parts[0];
+        if (parts.length == 1)
+            return parts[0];
         String lastInitial = new String(Character.toChars(parts[parts.length - 1].codePointAt(0))).toUpperCase();
         return parts[0] + " " + lastInitial + ".";
     }
 
     private PageRequest pageRequest(int page, int size) {
         return PageRequest.of(
-            Math.max(0, Math.min(page, 1000)),
-            Math.max(1, Math.min(size, MAX_PAGE_SIZE)),
-            Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")));
+                Math.max(0, Math.min(page, 1000)),
+                Math.max(1, Math.min(size, MAX_PAGE_SIZE)),
+                Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")));
     }
 
     private <T> PageResponse<T> toPage(Page<T> p) {
@@ -335,13 +366,15 @@ public class ReviewService {
     }
 
     private String clean(String value) {
-        if (value == null) return null;
+        if (value == null)
+            return null;
         String trimmed = value.trim();
         return trimmed.isEmpty() ? null : trimmed;
     }
 
     private String excerpt(String comment) {
-        if (comment == null) return "(no comment)";
+        if (comment == null)
+            return "(no comment)";
         return comment.length() > 200 ? comment.substring(0, 200) + "..." : comment;
     }
 
